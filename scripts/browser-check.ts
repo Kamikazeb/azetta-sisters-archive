@@ -64,8 +64,11 @@ async function run(label: "desktop" | "mobile", ctx: BrowserContext) {
   page.on("pageerror", (e) => errors.push(String(e)));
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
   const go = async (p: string) => {
-    const r = await page.goto(BASE + p, { waitUntil: "networkidle" });
+    // Wait for "load", then let the network settle. Network idle is not required:
+    // Chromium never reports link prefetches it cancels on navigation as finished.
+    const r = await page.goto(BASE + p, { waitUntil: "load" });
     assert(r && r.status() === 200, `${p} → HTTP ${r?.status()}`);
+    await page.waitForLoadState("networkidle", { timeout: 5000 }).catch(() => {});
   };
 
   for (const [p, name] of [
@@ -171,9 +174,7 @@ async function run(label: "desktop" | "mobile", ctx: BrowserContext) {
       await go("/collections/tous-nos-tapis");
       await page.locator(".card").first().waitFor();
       const p1 = await page.locator(".card-title").first().textContent();
-      // "load", not network idle: Chromium never reports the link prefetches it
-      // cancels when leaving page 1 as finished, so network idle can time out.
-      await page.goto(BASE + "/collections/tous-nos-tapis?page=2", { waitUntil: "load" });
+      await go("/collections/tous-nos-tapis?page=2");
       await page.locator(".pager [aria-current=page]").waitFor();
       const cur = await page.locator(".pager [aria-current=page]").textContent();
       const p2 = await page.locator(".card-title").first().textContent();

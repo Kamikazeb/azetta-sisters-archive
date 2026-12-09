@@ -214,6 +214,7 @@ src/
 backend/               Medusa shop backend + admin (see backend/README.md)
 deploy/                server deploy script, PM2 and nginx config (see docs/DEPLOY.md)
 docs/DEPLOY.md         putting the shop online on the dedicated server
+docs/brand/            logo files guide and the original logo images
 data/catalog/          imported catalog (committed)
 public/media/          imported photography (committed)
 reports/               coverage, route and browser-check reports

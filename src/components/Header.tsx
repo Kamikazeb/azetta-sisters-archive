@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { Logo } from "./Logo";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { t } from "@/lib/i18n";
@@ -128,9 +129,7 @@ export default function Header({ nav }: { nav: NavData }) {
             </nav>
           </div>
           <Link href={L("/")} className="logo" aria-label="Tarakna Sisters — home">
-            <span>
-              Tarakna <em>Sisters</em>
-            </span>
+            <Logo className="logo-svg" />
           </Link>
           <div className="header-tools">
             <nav aria-label={s.story} className="only-desktop">
@@ -223,7 +222,7 @@ export default function Header({ nav }: { nav: NavData }) {
           <div className="drawer" id="mobile-menu" role="dialog" aria-modal="true" aria-label={s.menu} ref={menuRef}>
             <div className="drawer-head">
               <span className="logo">
-                Tarakna <em>Sisters</em>
+                <Logo className="logo-svg" title="Tarakna Sisters" />
               </span>
               <button type="button" className="icon-btn" aria-label={s.close} onClick={closeMenu}>
                 <CloseIcon />

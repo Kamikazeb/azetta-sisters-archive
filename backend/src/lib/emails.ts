@@ -270,7 +270,7 @@ export function layout(title: string, body: string) {
 <body style="margin:0;background:#f5efe5;font-family:Helvetica,Arial,sans-serif;color:#2b211c">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f5efe5;padding:32px 12px"><tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#fffaf3;padding:36px 32px">
-<tr><td style="font-family:Georgia,serif;font-size:26px;padding-bottom:24px;border-bottom:1px solid #e3d6c3">Tarakna <em style="color:#b4532a">Sisters</em></td></tr>
+<tr><td style="padding-bottom:24px;border-bottom:1px solid #e3d6c3"><a href="${STOREFRONT}"><img src="${STOREFRONT}/brand/tarakna-sisters-logo-email.png" width="180" height="86" alt="${esc(BRAND)}" style="display:block;border:0;color:#b95828;font-family:Georgia,serif;font-size:24px"></a></td></tr>
 <tr><td style="padding-top:24px;font-size:15px;line-height:1.6">${body}</td></tr>
 <tr><td style="padding-top:32px;border-top:1px solid #e3d6c3;font-size:12px;color:#7a6a5d">${esc(BRAND)} · <a href="${STOREFRONT}" style="color:#7a6a5d">${esc(STOREFRONT.replace(/^https?:\/\//, ""))}</a></td></tr>
 </table></td></tr></table></body></html>`

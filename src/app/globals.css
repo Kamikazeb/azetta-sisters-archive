@@ -9,6 +9,7 @@
   --ink-soft: #5b4b40;
   --muted: #7d6c5f;
   --terracotta: #a5482a;
+  --brand: #b95828; /* logo colour */
   --terracotta-deep: #83361e;
   --clay: #c8825a;
   --olive: #5d603e;
@@ -320,6 +321,18 @@ h3 {
   gap: 0.45rem;
   white-space: nowrap;
 }
+.logo {
+  color: var(--brand);
+  line-height: 0;
+}
+.logo-svg {
+  display: block;
+  height: 60px;
+  width: auto;
+}
+.drawer-head .logo-svg {
+  height: 44px;
+}
 .logo em {
   font-style: italic;
   font-variation-settings: "SOFT" 100, "WONK" 1;
@@ -450,6 +463,9 @@ h3 {
   .logo {
     justify-self: center;
     font-size: 1.3rem;
+  }
+  .logo-svg {
+    height: 44px;
   }
   .logo small {
     display: none;
@@ -1535,6 +1551,13 @@ h3 {
   color: var(--bone);
   margin-top: clamp(3rem, 6vw, 5rem);
   font-weight: 320;
+}
+/* The logo turns light on the dark footer. */
+.footer-logo {
+  display: block;
+  width: min(100%, 620px);
+  height: auto;
+  color: var(--bone);
 }
 .footer-word em {
   color: var(--clay);

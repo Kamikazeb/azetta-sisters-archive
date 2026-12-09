@@ -12,6 +12,7 @@ import { getCatalog, href, isLocale, storefronts } from "@/lib/catalog";
 import { findCollection, findProduct, getShop, productsInCollection } from "@/lib/shop";
 import { t } from "@/lib/i18n";
 import { img } from "@/lib/view";
+import { Logo } from "@/components/Logo";
 
 
 /** Product data comes from the shop backend: refresh at least every 5 minutes. */
@@ -32,7 +33,15 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     metadataBase: new URL(process.env.SITE_URL ?? "http://localhost:3000"),
     title: { default: c.home.seoTitle ?? "Tarakna Sisters", template: "%s · Tarakna Sisters" },
     description: c.home.seoDescription ?? undefined,
-    icons: { icon: "/favicon.svg" },
+    icons: {
+      icon: [
+        { url: "/favicon.svg", type: "image/svg+xml" },
+        { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
+        { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      ],
+      shortcut: "/favicon.ico",
+      apple: "/apple-touch-icon.png",
+    },
   };
 }
 
@@ -135,8 +144,8 @@ export default async function LocaleLayout({ children, params }: { children: Rea
                   </ul>
                 </nav>
               </div>
-              <p className="footer-word" aria-hidden="true">
-                Tarakna <em>Sisters</em>
+              <p className="footer-word">
+                <Logo className="footer-logo" title="Tarakna Sisters" />
               </p>
               <div className="footer-base">
                 <span>© Tarakna Sisters</span>

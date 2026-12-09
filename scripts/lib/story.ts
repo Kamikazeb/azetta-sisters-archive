@@ -6,8 +6,7 @@
  * Replaces the source's founder story ("Our project" page, the home page's story
  * block, the page excerpts) and the founder's name where it stood for the brand:
  * the contact page description, the custom-order contact line and journal bylines.
- * Legal notices (publication director, legal representative) are left as they are:
- * they name the legal entity's representative, not the story.
+ * The owner named in the legal notices is set in brand.ts.
  */
 import type { LocaleCatalog } from "../../src/lib/types";
 

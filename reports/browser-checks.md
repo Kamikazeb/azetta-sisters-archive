@@ -1,6 +1,6 @@
 # Browser checks
 
-Server: http://localhost:3000 · 2026-12-09T19:58:02.591Z · Chromium (desktop 1440×900, iPhone 13 emulation)
+Server: http://localhost:3000 · 2026-12-09T20:48:34.808Z · Chromium (desktop 1440×900, iPhone 13 emulation)
 
 | check | result | detail |
 |---|---|---|
