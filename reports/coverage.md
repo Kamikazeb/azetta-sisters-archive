@@ -1,6 +1,6 @@
 # Catalog coverage report
 
-Source: https://www.azettasisters.com · captured 2026-12-09T15:51:23.388Z · generated 2026-12-09T16:00:13.947Z
+Source: https://www.azettasisters.com · captured 2026-12-09T15:51:23.388Z · generated 2026-12-09T17:12:08.560Z
 
 Prices and availability are snapshots from the capture date. Fields missing in the source are left empty.
 

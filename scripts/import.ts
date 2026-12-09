@@ -34,6 +34,7 @@ import {
   splitPrefix,
 } from "./lib/config";
 import { assetKey } from "./lib/assets";
+import { rebrand } from "./lib/brand";
 import type {
   Article,
   Collection,
@@ -799,7 +800,9 @@ async function main() {
     const all = collections.find((c) => c.handle === "all")!;
     if (!all.title) all.title = "";
 
-    catalogs.push({ storefront: sf, capturedAt, home, blogTitle, products, collections, pages, articles, policies });
+    // Brand normalization (former name, contact email, domain) — see scripts/lib/brand.ts.
+    home.sections = home.sections.filter((x) => !x.texts.some((t) => /@azetta_sisters/i.test(t)));
+    catalogs.push(rebrand({ storefront: sf, capturedAt, home, blogTitle, products, collections, pages, articles, policies }));
     console.log(
       `  [${loc.padEnd(5)}] ${products.length} products · ${collections.length} collections · ${pages.length} pages · ${articles.length} articles · ${policies.length} policies · ${sf.currency}`,
     );
@@ -843,7 +846,7 @@ async function main() {
     redirects.push({ from: `${p}/collections/vendors`, to: `${p}/collections/all`, permanent: true, reason: "vendor filter pages are not reproduced" });
     redirects.push({ from: `${p}/collections/types`, to: `${p}/collections/all`, permanent: true, reason: "type filter pages are not reproduced" });
     redirects.push({ from: `${p}/blogs/:blog/tagged/:tag`, to: `${p}/blogs/:blog`, permanent: true, reason: "tag archives are merged into the journal" });
-    redirects.push({ from: `${p}/account/:path*`, to: `${p}/account`, permanent: false, reason: "customer accounts are inactive until a commerce backend is connected" });
+    redirects.push({ from: `${p}/account/:section/:path*`, to: `${p}/account`, permanent: false, reason: "customer accounts are inactive until a commerce backend is connected" });
     redirects.push({ from: `${p}/checkout`, to: `${p}/cart`, permanent: false, reason: "checkout is inactive until a commerce backend is connected" });
   }
   redirects.push({ from: "/fr", to: "/", permanent: true, reason: "the default French storefront lives at / (as on the source)" });

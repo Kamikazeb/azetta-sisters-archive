@@ -28,7 +28,7 @@ type BagCtx = {
 };
 
 const Ctx = createContext<BagCtx | null>(null);
-const STORAGE = "azetta-bag-v1";
+const STORAGE = "tarakna-bag-v1";
 
 export function BagProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = useState<BagItem[]>([]);

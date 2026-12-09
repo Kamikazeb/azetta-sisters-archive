@@ -46,7 +46,7 @@ export default async function ArticlePage({ params }: P) {
         <nav aria-label="Breadcrumb">
           <ol className="crumbs" style={{ justifyContent: "center" }}>
             <li>
-              <Link href={L("/")}>Azetta Sisters</Link>
+              <Link href={L("/")}>Tarakna Sisters</Link>
             </li>
             <li>
               <Link href={L(`/blogs/${blog}`)}>{c.blogTitle ?? s.journal}</Link>

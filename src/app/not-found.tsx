@@ -12,7 +12,7 @@ export default function NotFound() {
             Page introuvable · Page not found
           </h1>
           <a className="btn" href="/">
-            Azetta Sisters
+            Tarakna Sisters
           </a>
         </main>
       </body>

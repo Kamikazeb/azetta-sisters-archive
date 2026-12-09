@@ -8,7 +8,7 @@ export default function LocaleNotFound() {
         Page introuvable · Page not found
       </h1>
       <Link className="btn" href="/">
-        Azetta Sisters
+        Tarakna Sisters
       </Link>
     </section>
   );

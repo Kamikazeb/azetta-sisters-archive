@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const c = getCatalog(locale);
   return {
     metadataBase: new URL(process.env.SITE_URL ?? "http://localhost:3000"),
-    title: { default: c.home.seoTitle ?? "Azetta Sisters", template: "%s · Azetta Sisters" },
+    title: { default: c.home.seoTitle ?? "Tarakna Sisters", template: "%s · Tarakna Sisters" },
     description: c.home.seoDescription ?? undefined,
     icons: { icon: "/favicon.svg" },
   };
@@ -110,8 +110,8 @@ export default async function LocaleLayout({ children, params }: { children: Rea
                     </li>
                   </ul>
                 </nav>
-                <nav aria-label="Azetta Sisters">
-                  <h2>Azetta Sisters</h2>
+                <nav aria-label="Tarakna Sisters">
+                  <h2>Tarakna Sisters</h2>
                   <ul>
                     {[STORY, BESPOKE, FAQ, CONTACT, "le-journal-des-sisters"].filter(has).map((h) => (
                       <li key={h}>
@@ -140,10 +140,10 @@ export default async function LocaleLayout({ children, params }: { children: Rea
                 </nav>
               </div>
               <p className="footer-word" aria-hidden="true">
-                Azetta <em>Sisters</em>
+                Tarakna <em>Sisters</em>
               </p>
               <div className="footer-base">
-                <span>© Azetta Sisters · ⴰⵥⵟⵟⴰ</span>
+                <span>© Tarakna Sisters</span>
                 <span>
                   {sf.label} · {sf.currency}
                 </span>

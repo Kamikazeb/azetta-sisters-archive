@@ -1,8 +1,8 @@
 {
-  "name": "azetta-sisters-storefront",
+  "name": "tarakna-sisters-storefront",
   "version": "1.0.0",
   "private": true,
-  "description": "Editorial storefront for Azetta Sisters — handcrafted Moroccan rugs and home decor — with a repeatable catalog importer.",
+  "description": "Editorial storefront for Tarakna Sisters — handcrafted Moroccan rugs and home decor — with a repeatable catalog importer.",
   "scripts": {
     "capture": "NODE_NO_WARNINGS=1 tsx scripts/capture.ts",
     "import": "tsx scripts/import.ts",

@@ -7,7 +7,7 @@
 export type Storefront = {
   /** Route segment in this storefront ("fr" is served at "/"). */
   id: string;
-  /** Source path prefix on azettasisters.com ("" for the default store). */
+  /** Source path prefix on the imported store ("" for the default store). */
   sourcePrefix: string;
   lang: string;
   country: string;

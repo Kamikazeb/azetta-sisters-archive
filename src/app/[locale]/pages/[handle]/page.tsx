@@ -48,7 +48,7 @@ export default async function ContentPageRoute({ params }: P) {
           <nav aria-label="Breadcrumb">
             <ol className="crumbs">
               <li>
-                <Link href={L("/")}>Azetta Sisters</Link>
+                <Link href={L("/")}>Tarakna Sisters</Link>
               </li>
               <li aria-current="page">{p.title}</li>
             </ol>

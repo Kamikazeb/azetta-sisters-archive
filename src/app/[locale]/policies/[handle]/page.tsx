@@ -32,7 +32,7 @@ export default async function PolicyPage({ params }: P) {
           <nav aria-label="Breadcrumb">
             <ol className="crumbs">
               <li>
-                <Link href={href(locale, "/")}>Azetta Sisters</Link>
+                <Link href={href(locale, "/")}>Tarakna Sisters</Link>
               </li>
               <li>{s.policies}</li>
             </ol>

@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   const col = getCollection(locale, handle);
   if (!col) return {};
   return {
-    title: col.seoTitle?.replace(/\s[|–]\sAzetta Sisters$/, "") ?? collectionTitle(locale, handle),
+    title: col.seoTitle?.replace(/\s[|–]\sTarakna Sisters$/, "") ?? collectionTitle(locale, handle),
     description: col.seoDescription ?? undefined,
     alternates: { canonical: href(locale, `/collections/${handle}`), languages: alternates(`/collections/${handle}`) },
     openGraph: col.image ? { images: [img(col.image)!] } : undefined,
@@ -86,7 +86,7 @@ export default async function CollectionPage({ params }: P) {
           <nav aria-label="Breadcrumb">
             <ol className="crumbs">
               <li>
-                <Link href={L("/")}>Azetta Sisters</Link>
+                <Link href={L("/")}>Tarakna Sisters</Link>
               </li>
               <li>
                 <Link href={L("/collections")}>{s.collections}</Link>

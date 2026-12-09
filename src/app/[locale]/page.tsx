@@ -10,7 +10,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   const c = getCatalog(locale);
   return {
-    title: { absolute: c.home.seoTitle ?? "Azetta Sisters" },
+    title: { absolute: c.home.seoTitle ?? "Tarakna Sisters" },
     description: c.home.seoDescription ?? undefined,
     alternates: { canonical: href(locale, "/"), languages: alternates("/") },
   };
@@ -70,7 +70,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <div className="hero-copy">
           <p className="eyebrow">{slideshow?.texts[0] ?? s.handwoven}</p>
           <h1 id="hero-title" className="display display-xl">
-            <Accent text={slideshow?.texts[1] ?? "Azetta Sisters"} />
+            <Accent text={slideshow?.texts[1] ?? "Tarakna Sisters"} />
           </h1>
           {story?.texts[1] && <p className="lede">{story.texts[1]}</p>}
           <div className="hero-actions">
@@ -83,9 +83,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               </Link>
             )}
           </div>
-          <p className="tifinagh" style={{ marginTop: "2.5rem" }} aria-hidden="true">
-            ⴰⵥⵟⵟⴰ · AZETTA
-          </p>
         </div>
         <div className="hero-media">
           {heroA && (

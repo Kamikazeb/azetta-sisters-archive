@@ -1,6 +1,6 @@
-# Azetta Sisters — editorial storefront
+# Tarakna Sisters — editorial storefront
 
-A new storefront for [Azetta Sisters](https://www.azettasisters.com/) — handwoven Berber rugs and Moroccan home decor — built with **Next.js 15 + TypeScript**. The full public catalog and published content from all **13 regional storefronts** is carried over by a repeatable importer, and the site gets a new editorial design of its own.
+A new storefront for **Tarakna Sisters** — handwoven Berber rugs and Moroccan home decor — built with **Next.js 15 + TypeScript**. The full public catalog and published content from all **13 regional storefronts** of the previous site (www.azettasisters.com, the import source) is carried over by a repeatable importer, and the site gets a new editorial design of its own.
 
 | | |
 |---|---|
@@ -85,6 +85,15 @@ What each source field becomes:
 | Materials, styles, colours (used for filters) | Derived from source tags (`Laine` → wool, `Azilal`, `Beniouarain`, `Vert` …) |
 | Translations | Connected by product / collection ID and handle. Each record keeps its `hreflang` alternates from the source |
 
+**Branding.** The source still carries the former name. `scripts/lib/brand.ts` rewrites every imported string on each import:
+
+- "Azetta Sisters" becomes "Tarakna Sisters"
+- the contact email becomes `info@taraknasisters.com`
+- the website domain becomes `www.taraknasisters.com`
+- the paragraph explaining the old name's meaning, the old name in Tifinagh and the old Instagram handle are removed
+
+Provenance fields (source URLs) keep the original values; they are never shown on the site. To change the brand details, edit `BRAND` in that file and run `npm run import -- --no-media`.
+
 Prices and availability are **snapshots** of the capture date, and the product page says so. Missing source values stay `null` or empty, and the coverage report lists them. Nothing is invented.
 
 Refresh everything with:
@@ -126,7 +135,7 @@ The same rules apply under every locale prefix.
 
 ## Design
 
-An editorial direction drawn from undyed wool and Middle Atlas earth:
+An editorial direction for Tarakna Sisters, drawn from undyed wool and Middle Atlas earth:
 
 - **Palette:** bone, sand, terracotta, olive, saffron, kohl (`src/app/globals.css`).
 - **Type:** Fraunces (expressive display serif, with soft italic accents) paired with Manrope, both self-hosted via `@fontsource`, so the site makes no third-party font requests.

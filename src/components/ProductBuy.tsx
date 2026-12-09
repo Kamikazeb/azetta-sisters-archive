@@ -30,7 +30,7 @@ export default function ProductBuy(p: Props) {
     next[i] = value;
     setSel(next);
     const v = p.variants.find((x) => x.options.every((o, j) => o === next[j]));
-    if (v?.imageIndex !== null && v?.imageIndex !== undefined) window.dispatchEvent(new CustomEvent("azetta:variant-image", { detail: v.imageIndex }));
+    if (v?.imageIndex !== null && v?.imageIndex !== undefined) window.dispatchEvent(new CustomEvent("tarakna:variant-image", { detail: v.imageIndex }));
   };
   // Is a value reachable given the other current selections?
   const exists = (i: number, value: string) => p.variants.some((v) => v.options[i] === value && v.options.every((o, j) => j === i || o === sel[j]));

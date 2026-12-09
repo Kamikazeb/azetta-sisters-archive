@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   const p = getProduct(locale, handle);
   if (!p) return {};
   return {
-    title: p.seoTitle?.replace(/\s[|–]\sAzetta Sisters$/, "") ?? p.title,
+    title: p.seoTitle?.replace(/\s[|–]\sTarakna Sisters$/, "") ?? p.title,
     description: p.seoDescription ?? p.excerpt,
     alternates: {
       canonical: href(locale, `/products/${handle}`),
@@ -64,7 +64,7 @@ export default async function ProductPage({ params }: P) {
     "@type": "Product",
     name: p.title,
     description: p.excerpt,
-    brand: { "@type": "Brand", name: "Azetta Sisters" },
+    brand: { "@type": "Brand", name: "Tarakna Sisters" },
     image: p.images.slice(0, 4).map((m) => img(m)),
     material: p.materials.join(", ") || undefined,
     offers: p.variants
@@ -85,7 +85,7 @@ export default async function ProductPage({ params }: P) {
         <nav aria-label="Breadcrumb">
           <ol className="crumbs" style={{ marginBottom: 0 }}>
             <li>
-              <Link href={L("/")}>Azetta Sisters</Link>
+              <Link href={L("/")}>Tarakna Sisters</Link>
             </li>
             {primary && (
               <li>

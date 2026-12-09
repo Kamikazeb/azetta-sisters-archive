@@ -24,7 +24,7 @@
   "reason": "tag archives are merged into the journal"
  },
  {
-  "from": "/account/:path*",
+  "from": "/account/:section/:path*",
   "to": "/account",
   "permanent": false,
   "reason": "customer accounts are inactive until a commerce backend is connected"
@@ -60,7 +60,7 @@
   "reason": "tag archives are merged into the journal"
  },
  {
-  "from": "/en/account/:path*",
+  "from": "/en/account/:section/:path*",
   "to": "/en/account",
   "permanent": false,
   "reason": "customer accounts are inactive until a commerce backend is connected"
@@ -96,7 +96,7 @@
   "reason": "tag archives are merged into the journal"
  },
  {
-  "from": "/de/account/:path*",
+  "from": "/de/account/:section/:path*",
   "to": "/de/account",
   "permanent": false,
   "reason": "customer accounts are inactive until a commerce backend is connected"
@@ -132,7 +132,7 @@
   "reason": "tag archives are merged into the journal"
  },
  {
-  "from": "/es/account/:path*",
+  "from": "/es/account/:section/:path*",
   "to": "/es/account",
   "permanent": false,
   "reason": "customer accounts are inactive until a commerce backend is connected"
@@ -168,7 +168,7 @@
   "reason": "tag archives are merged into the journal"
  },
  {
-  "from": "/it/account/:path*",
+  "from": "/it/account/:section/:path*",
   "to": "/it/account",
   "permanent": false,
   "reason": "customer accounts are inactive until a commerce backend is connected"
@@ -204,7 +204,7 @@
   "reason": "tag archives are merged into the journal"
  },
  {
-  "from": "/nl/account/:path*",
+  "from": "/nl/account/:section/:path*",
   "to": "/nl/account",
   "permanent": false,
   "reason": "customer accounts are inactive until a commerce backend is connected"
@@ -240,7 +240,7 @@
   "reason": "tag archives are merged into the journal"
  },
  {
-  "from": "/pl/account/:path*",
+  "from": "/pl/account/:section/:path*",
   "to": "/pl/account",
   "permanent": false,
   "reason": "customer accounts are inactive until a commerce backend is connected"
@@ -276,7 +276,7 @@
   "reason": "tag archives are merged into the journal"
  },
  {
-  "from": "/sv/account/:path*",
+  "from": "/sv/account/:section/:path*",
   "to": "/sv/account",
   "permanent": false,
   "reason": "customer accounts are inactive until a commerce backend is connected"
@@ -312,7 +312,7 @@
   "reason": "tag archives are merged into the journal"
  },
  {
-  "from": "/da/account/:path*",
+  "from": "/da/account/:section/:path*",
   "to": "/da/account",
   "permanent": false,
   "reason": "customer accounts are inactive until a commerce backend is connected"
@@ -348,7 +348,7 @@
   "reason": "tag archives are merged into the journal"
  },
  {
-  "from": "/en-us/account/:path*",
+  "from": "/en-us/account/:section/:path*",
   "to": "/en-us/account",
   "permanent": false,
   "reason": "customer accounts are inactive until a commerce backend is connected"
@@ -384,7 +384,7 @@
   "reason": "tag archives are merged into the journal"
  },
  {
-  "from": "/en-ca/account/:path*",
+  "from": "/en-ca/account/:section/:path*",
   "to": "/en-ca/account",
   "permanent": false,
   "reason": "customer accounts are inactive until a commerce backend is connected"
@@ -420,7 +420,7 @@
   "reason": "tag archives are merged into the journal"
  },
  {
-  "from": "/fr-ca/account/:path*",
+  "from": "/fr-ca/account/:section/:path*",
   "to": "/fr-ca/account",
   "permanent": false,
   "reason": "customer accounts are inactive until a commerce backend is connected"
@@ -456,7 +456,7 @@
   "reason": "tag archives are merged into the journal"
  },
  {
-  "from": "/fr-ch/account/:path*",
+  "from": "/fr-ch/account/:section/:path*",
   "to": "/fr-ch/account",
   "permanent": false,
   "reason": "customer accounts are inactive until a commerce backend is connected"

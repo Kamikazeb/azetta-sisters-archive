@@ -46,8 +46,8 @@ export default function ProductGallery({ images, lang, title }: { images: Galler
       const i = (e as CustomEvent<number>).detail;
       if (typeof i === "number" && i >= 0 && i < n) go(i);
     };
-    window.addEventListener("azetta:variant-image", on);
-    return () => window.removeEventListener("azetta:variant-image", on);
+    window.addEventListener("tarakna:variant-image", on);
+    return () => window.removeEventListener("tarakna:variant-image", on);
   }, [go, n]);
 
   useEffect(() => {

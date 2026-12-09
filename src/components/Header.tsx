@@ -127,11 +127,10 @@ export default function Header({ nav }: { nav: NavData }) {
               </ul>
             </nav>
           </div>
-          <Link href={L("/")} className="logo" aria-label="Azetta Sisters — home">
+          <Link href={L("/")} className="logo" aria-label="Tarakna Sisters — home">
             <span>
-              Azetta <em>Sisters</em>
+              Tarakna <em>Sisters</em>
             </span>
-            <small aria-hidden="true">ⴰⵥⵟⵟⴰ</small>
           </Link>
           <div className="header-tools">
             <nav aria-label={s.story} className="only-desktop">
@@ -221,7 +220,7 @@ export default function Header({ nav }: { nav: NavData }) {
           <div className="drawer" id="mobile-menu" role="dialog" aria-modal="true" aria-label={s.menu} ref={menuRef}>
             <div className="drawer-head">
               <span className="logo">
-                Azetta <em>Sisters</em>
+                Tarakna <em>Sisters</em>
               </span>
               <button type="button" className="icon-btn" aria-label={s.close} onClick={closeMenu}>
                 <CloseIcon />
