@@ -846,8 +846,11 @@ async function main() {
     redirects.push({ from: `${p}/collections/vendors`, to: `${p}/collections/all`, permanent: true, reason: "vendor filter pages are not reproduced" });
     redirects.push({ from: `${p}/collections/types`, to: `${p}/collections/all`, permanent: true, reason: "type filter pages are not reproduced" });
     redirects.push({ from: `${p}/blogs/:blog/tagged/:tag`, to: `${p}/blogs/:blog`, permanent: true, reason: "tag archives are merged into the journal" });
-    redirects.push({ from: `${p}/account/:section/:path*`, to: `${p}/account`, permanent: false, reason: "customer accounts are inactive until a commerce backend is connected" });
-    redirects.push({ from: `${p}/checkout`, to: `${p}/cart`, permanent: false, reason: "checkout is inactive until a commerce backend is connected" });
+    // Shopify account sub-pages: sign-in, register, orders and addresses all live on /account now.
+    for (const section of ["login", "register", "addresses", "orders", "activate", "recover"]) {
+      redirects.push({ from: `${p}/account/${section}/:path*`, to: `${p}/account`, permanent: true, reason: "Shopify account pages are merged into /account" });
+    }
+    redirects.push({ from: `${p}/account/reset/:id/:token`, to: `${p}/account`, permanent: true, reason: "Shopify password-reset links do not carry over: request a new one from /account" });
   }
   redirects.push({ from: "/fr", to: "/", permanent: true, reason: "the default French storefront lives at / (as on the source)" });
   redirects.push({ from: "/fr/:path*", to: "/:path*", permanent: true, reason: "the default French storefront lives at / (as on the source)" });

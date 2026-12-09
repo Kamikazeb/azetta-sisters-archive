@@ -24,16 +24,46 @@
   "reason": "tag archives are merged into the journal"
  },
  {
-  "from": "/account/:section/:path*",
+  "from": "/account/login/:path*",
   "to": "/account",
-  "permanent": false,
-  "reason": "customer accounts are inactive until a commerce backend is connected"
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
  },
  {
-  "from": "/checkout",
-  "to": "/cart",
-  "permanent": false,
-  "reason": "checkout is inactive until a commerce backend is connected"
+  "from": "/account/register/:path*",
+  "to": "/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/account/addresses/:path*",
+  "to": "/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/account/orders/:path*",
+  "to": "/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/account/activate/:path*",
+  "to": "/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/account/recover/:path*",
+  "to": "/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/account/reset/:id/:token",
+  "to": "/account",
+  "permanent": true,
+  "reason": "Shopify password-reset links do not carry over: request a new one from /account"
  },
  {
   "from": "/en/collections/:collection/products/:product",
@@ -60,16 +90,46 @@
   "reason": "tag archives are merged into the journal"
  },
  {
-  "from": "/en/account/:section/:path*",
+  "from": "/en/account/login/:path*",
   "to": "/en/account",
-  "permanent": false,
-  "reason": "customer accounts are inactive until a commerce backend is connected"
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
  },
  {
-  "from": "/en/checkout",
-  "to": "/en/cart",
-  "permanent": false,
-  "reason": "checkout is inactive until a commerce backend is connected"
+  "from": "/en/account/register/:path*",
+  "to": "/en/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/en/account/addresses/:path*",
+  "to": "/en/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/en/account/orders/:path*",
+  "to": "/en/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/en/account/activate/:path*",
+  "to": "/en/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/en/account/recover/:path*",
+  "to": "/en/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/en/account/reset/:id/:token",
+  "to": "/en/account",
+  "permanent": true,
+  "reason": "Shopify password-reset links do not carry over: request a new one from /account"
  },
  {
   "from": "/de/collections/:collection/products/:product",
@@ -96,16 +156,46 @@
   "reason": "tag archives are merged into the journal"
  },
  {
-  "from": "/de/account/:section/:path*",
+  "from": "/de/account/login/:path*",
   "to": "/de/account",
-  "permanent": false,
-  "reason": "customer accounts are inactive until a commerce backend is connected"
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
  },
  {
-  "from": "/de/checkout",
-  "to": "/de/cart",
-  "permanent": false,
-  "reason": "checkout is inactive until a commerce backend is connected"
+  "from": "/de/account/register/:path*",
+  "to": "/de/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/de/account/addresses/:path*",
+  "to": "/de/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/de/account/orders/:path*",
+  "to": "/de/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/de/account/activate/:path*",
+  "to": "/de/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/de/account/recover/:path*",
+  "to": "/de/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/de/account/reset/:id/:token",
+  "to": "/de/account",
+  "permanent": true,
+  "reason": "Shopify password-reset links do not carry over: request a new one from /account"
  },
  {
   "from": "/es/collections/:collection/products/:product",
@@ -132,16 +222,46 @@
   "reason": "tag archives are merged into the journal"
  },
  {
-  "from": "/es/account/:section/:path*",
+  "from": "/es/account/login/:path*",
   "to": "/es/account",
-  "permanent": false,
-  "reason": "customer accounts are inactive until a commerce backend is connected"
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
  },
  {
-  "from": "/es/checkout",
-  "to": "/es/cart",
-  "permanent": false,
-  "reason": "checkout is inactive until a commerce backend is connected"
+  "from": "/es/account/register/:path*",
+  "to": "/es/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/es/account/addresses/:path*",
+  "to": "/es/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/es/account/orders/:path*",
+  "to": "/es/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/es/account/activate/:path*",
+  "to": "/es/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/es/account/recover/:path*",
+  "to": "/es/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/es/account/reset/:id/:token",
+  "to": "/es/account",
+  "permanent": true,
+  "reason": "Shopify password-reset links do not carry over: request a new one from /account"
  },
  {
   "from": "/it/collections/:collection/products/:product",
@@ -168,16 +288,46 @@
   "reason": "tag archives are merged into the journal"
  },
  {
-  "from": "/it/account/:section/:path*",
+  "from": "/it/account/login/:path*",
   "to": "/it/account",
-  "permanent": false,
-  "reason": "customer accounts are inactive until a commerce backend is connected"
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
  },
  {
-  "from": "/it/checkout",
-  "to": "/it/cart",
-  "permanent": false,
-  "reason": "checkout is inactive until a commerce backend is connected"
+  "from": "/it/account/register/:path*",
+  "to": "/it/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/it/account/addresses/:path*",
+  "to": "/it/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/it/account/orders/:path*",
+  "to": "/it/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/it/account/activate/:path*",
+  "to": "/it/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/it/account/recover/:path*",
+  "to": "/it/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/it/account/reset/:id/:token",
+  "to": "/it/account",
+  "permanent": true,
+  "reason": "Shopify password-reset links do not carry over: request a new one from /account"
  },
  {
   "from": "/nl/collections/:collection/products/:product",
@@ -204,16 +354,46 @@
   "reason": "tag archives are merged into the journal"
  },
  {
-  "from": "/nl/account/:section/:path*",
+  "from": "/nl/account/login/:path*",
   "to": "/nl/account",
-  "permanent": false,
-  "reason": "customer accounts are inactive until a commerce backend is connected"
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
  },
  {
-  "from": "/nl/checkout",
-  "to": "/nl/cart",
-  "permanent": false,
-  "reason": "checkout is inactive until a commerce backend is connected"
+  "from": "/nl/account/register/:path*",
+  "to": "/nl/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/nl/account/addresses/:path*",
+  "to": "/nl/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/nl/account/orders/:path*",
+  "to": "/nl/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/nl/account/activate/:path*",
+  "to": "/nl/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/nl/account/recover/:path*",
+  "to": "/nl/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/nl/account/reset/:id/:token",
+  "to": "/nl/account",
+  "permanent": true,
+  "reason": "Shopify password-reset links do not carry over: request a new one from /account"
  },
  {
   "from": "/pl/collections/:collection/products/:product",
@@ -240,16 +420,46 @@
   "reason": "tag archives are merged into the journal"
  },
  {
-  "from": "/pl/account/:section/:path*",
+  "from": "/pl/account/login/:path*",
   "to": "/pl/account",
-  "permanent": false,
-  "reason": "customer accounts are inactive until a commerce backend is connected"
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
  },
  {
-  "from": "/pl/checkout",
-  "to": "/pl/cart",
-  "permanent": false,
-  "reason": "checkout is inactive until a commerce backend is connected"
+  "from": "/pl/account/register/:path*",
+  "to": "/pl/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/pl/account/addresses/:path*",
+  "to": "/pl/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/pl/account/orders/:path*",
+  "to": "/pl/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/pl/account/activate/:path*",
+  "to": "/pl/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/pl/account/recover/:path*",
+  "to": "/pl/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/pl/account/reset/:id/:token",
+  "to": "/pl/account",
+  "permanent": true,
+  "reason": "Shopify password-reset links do not carry over: request a new one from /account"
  },
  {
   "from": "/sv/collections/:collection/products/:product",
@@ -276,16 +486,46 @@
   "reason": "tag archives are merged into the journal"
  },
  {
-  "from": "/sv/account/:section/:path*",
+  "from": "/sv/account/login/:path*",
   "to": "/sv/account",
-  "permanent": false,
-  "reason": "customer accounts are inactive until a commerce backend is connected"
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
  },
  {
-  "from": "/sv/checkout",
-  "to": "/sv/cart",
-  "permanent": false,
-  "reason": "checkout is inactive until a commerce backend is connected"
+  "from": "/sv/account/register/:path*",
+  "to": "/sv/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/sv/account/addresses/:path*",
+  "to": "/sv/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/sv/account/orders/:path*",
+  "to": "/sv/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/sv/account/activate/:path*",
+  "to": "/sv/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/sv/account/recover/:path*",
+  "to": "/sv/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/sv/account/reset/:id/:token",
+  "to": "/sv/account",
+  "permanent": true,
+  "reason": "Shopify password-reset links do not carry over: request a new one from /account"
  },
  {
   "from": "/da/collections/:collection/products/:product",
@@ -312,16 +552,46 @@
   "reason": "tag archives are merged into the journal"
  },
  {
-  "from": "/da/account/:section/:path*",
+  "from": "/da/account/login/:path*",
   "to": "/da/account",
-  "permanent": false,
-  "reason": "customer accounts are inactive until a commerce backend is connected"
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
  },
  {
-  "from": "/da/checkout",
-  "to": "/da/cart",
-  "permanent": false,
-  "reason": "checkout is inactive until a commerce backend is connected"
+  "from": "/da/account/register/:path*",
+  "to": "/da/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/da/account/addresses/:path*",
+  "to": "/da/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/da/account/orders/:path*",
+  "to": "/da/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/da/account/activate/:path*",
+  "to": "/da/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/da/account/recover/:path*",
+  "to": "/da/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/da/account/reset/:id/:token",
+  "to": "/da/account",
+  "permanent": true,
+  "reason": "Shopify password-reset links do not carry over: request a new one from /account"
  },
  {
   "from": "/en-us/collections/:collection/products/:product",
@@ -348,16 +618,46 @@
   "reason": "tag archives are merged into the journal"
  },
  {
-  "from": "/en-us/account/:section/:path*",
+  "from": "/en-us/account/login/:path*",
   "to": "/en-us/account",
-  "permanent": false,
-  "reason": "customer accounts are inactive until a commerce backend is connected"
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
  },
  {
-  "from": "/en-us/checkout",
-  "to": "/en-us/cart",
-  "permanent": false,
-  "reason": "checkout is inactive until a commerce backend is connected"
+  "from": "/en-us/account/register/:path*",
+  "to": "/en-us/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/en-us/account/addresses/:path*",
+  "to": "/en-us/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/en-us/account/orders/:path*",
+  "to": "/en-us/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/en-us/account/activate/:path*",
+  "to": "/en-us/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/en-us/account/recover/:path*",
+  "to": "/en-us/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/en-us/account/reset/:id/:token",
+  "to": "/en-us/account",
+  "permanent": true,
+  "reason": "Shopify password-reset links do not carry over: request a new one from /account"
  },
  {
   "from": "/en-ca/collections/:collection/products/:product",
@@ -384,16 +684,46 @@
   "reason": "tag archives are merged into the journal"
  },
  {
-  "from": "/en-ca/account/:section/:path*",
+  "from": "/en-ca/account/login/:path*",
   "to": "/en-ca/account",
-  "permanent": false,
-  "reason": "customer accounts are inactive until a commerce backend is connected"
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
  },
  {
-  "from": "/en-ca/checkout",
-  "to": "/en-ca/cart",
-  "permanent": false,
-  "reason": "checkout is inactive until a commerce backend is connected"
+  "from": "/en-ca/account/register/:path*",
+  "to": "/en-ca/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/en-ca/account/addresses/:path*",
+  "to": "/en-ca/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/en-ca/account/orders/:path*",
+  "to": "/en-ca/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/en-ca/account/activate/:path*",
+  "to": "/en-ca/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/en-ca/account/recover/:path*",
+  "to": "/en-ca/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/en-ca/account/reset/:id/:token",
+  "to": "/en-ca/account",
+  "permanent": true,
+  "reason": "Shopify password-reset links do not carry over: request a new one from /account"
  },
  {
   "from": "/fr-ca/collections/:collection/products/:product",
@@ -420,16 +750,46 @@
   "reason": "tag archives are merged into the journal"
  },
  {
-  "from": "/fr-ca/account/:section/:path*",
+  "from": "/fr-ca/account/login/:path*",
   "to": "/fr-ca/account",
-  "permanent": false,
-  "reason": "customer accounts are inactive until a commerce backend is connected"
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
  },
  {
-  "from": "/fr-ca/checkout",
-  "to": "/fr-ca/cart",
-  "permanent": false,
-  "reason": "checkout is inactive until a commerce backend is connected"
+  "from": "/fr-ca/account/register/:path*",
+  "to": "/fr-ca/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/fr-ca/account/addresses/:path*",
+  "to": "/fr-ca/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/fr-ca/account/orders/:path*",
+  "to": "/fr-ca/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/fr-ca/account/activate/:path*",
+  "to": "/fr-ca/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/fr-ca/account/recover/:path*",
+  "to": "/fr-ca/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/fr-ca/account/reset/:id/:token",
+  "to": "/fr-ca/account",
+  "permanent": true,
+  "reason": "Shopify password-reset links do not carry over: request a new one from /account"
  },
  {
   "from": "/fr-ch/collections/:collection/products/:product",
@@ -456,16 +816,46 @@
   "reason": "tag archives are merged into the journal"
  },
  {
-  "from": "/fr-ch/account/:section/:path*",
+  "from": "/fr-ch/account/login/:path*",
   "to": "/fr-ch/account",
-  "permanent": false,
-  "reason": "customer accounts are inactive until a commerce backend is connected"
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
  },
  {
-  "from": "/fr-ch/checkout",
-  "to": "/fr-ch/cart",
-  "permanent": false,
-  "reason": "checkout is inactive until a commerce backend is connected"
+  "from": "/fr-ch/account/register/:path*",
+  "to": "/fr-ch/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/fr-ch/account/addresses/:path*",
+  "to": "/fr-ch/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/fr-ch/account/orders/:path*",
+  "to": "/fr-ch/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/fr-ch/account/activate/:path*",
+  "to": "/fr-ch/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/fr-ch/account/recover/:path*",
+  "to": "/fr-ch/account",
+  "permanent": true,
+  "reason": "Shopify account pages are merged into /account"
+ },
+ {
+  "from": "/fr-ch/account/reset/:id/:token",
+  "to": "/fr-ch/account",
+  "permanent": true,
+  "reason": "Shopify password-reset links do not carry over: request a new one from /account"
  },
  {
   "from": "/fr",

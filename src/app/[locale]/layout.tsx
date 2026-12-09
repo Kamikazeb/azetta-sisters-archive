@@ -7,10 +7,15 @@ import { notFound } from "next/navigation";
 import type { Metadata, Viewport } from "next";
 import { BagProvider } from "@/components/Bag";
 import Header, { type NavData } from "@/components/Header";
+import NewsletterForm from "@/components/NewsletterForm";
 import { getCatalog, href, isLocale, storefronts } from "@/lib/catalog";
+import { findCollection, findProduct, getShop, productsInCollection } from "@/lib/shop";
 import { t } from "@/lib/i18n";
 import { img } from "@/lib/view";
 
+
+/** Product data comes from the shop backend: refresh at least every 5 minutes. */
+export const revalidate = 300;
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -22,6 +27,7 @@ export const viewport: Viewport = { themeColor: "#f5efe5", width: "device-width"
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const c = getCatalog(locale);
+  const shop = await getShop(locale);
   return {
     metadataBase: new URL(process.env.SITE_URL ?? "http://localhost:3000"),
     title: { default: c.home.seoTitle ?? "Tarakna Sisters", template: "%s · Tarakna Sisters" },
@@ -39,10 +45,11 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const c = getCatalog(locale);
+  const shop = await getShop(locale);
   const sf = c.storefront;
   const s = t(sf.lang);
   const has = (h: string) => c.pages.some((p) => p.handle === h);
-  const lines = c.collections.filter((x) => x.kind === "line" && x.productHandles.length);
+  const lines = shop.collections.filter((x) => x.kind === "line" && x.productHandles.length);
   const announcement = c.home.sections.find((x) => x.type === "slideshow")?.texts[0] ?? s.handwoven;
 
   const nav: NavData = {
@@ -50,7 +57,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
     lang: sf.lang,
     currency: sf.currency,
     lines: lines.map((l) => ({ handle: l.handle, title: l.title, image: img(l.image, true), alt: l.image?.alt ?? l.title })),
-    categories: c.collections.filter((x) => x.handle === "tous-nos-tapis" || x.handle === "les-sisters-en-shineshine").map((x) => ({ handle: x.handle, title: x.title })),
+    categories: shop.collections.filter((x) => x.handle === "tous-nos-tapis" || x.handle === "les-sisters-en-shineshine").map((x) => ({ handle: x.handle, title: x.title })),
     pages: {
       story: has(STORY) ? STORY : undefined,
       bespoke: has(BESPOKE) ? BESPOKE : undefined,
@@ -66,7 +73,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   return (
     <html lang={sf.hreflang}>
       <body>
-        <BagProvider>
+        <BagProvider currency={sf.currency} lang={sf.lang}>
           <Header nav={nav} />
           <main id="main" tabIndex={-1}>
             {children}
@@ -77,18 +84,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
                 <div>
                   <h2>{s.newsletter}</h2>
                   <p style={{ maxWidth: "26rem", margin: 0 }}>{c.home.sections.find((x) => x.type === "image-with-text-block")?.texts[1] ?? s.handwoven}</p>
-                  <form className="footer-news" aria-describedby="news-note" action="#" onSubmit={undefined}>
-                    <label className="sr-only" htmlFor="news-email">
-                      {s.email}
-                    </label>
-                    <input id="news-email" type="email" placeholder={s.email} disabled />
-                    <button type="button" disabled>
-                      →
-                    </button>
-                  </form>
-                  <p id="news-note" style={{ fontSize: "0.8rem", opacity: 0.7 }}>
-                    {s.newsletterNote}
-                  </p>
+                  <NewsletterForm lang={sf.lang} emailLabel={s.email} note={s.newsletterNote} />
                 </div>
                 <nav aria-label={s.shop}>
                   <h2>{s.shop}</h2>

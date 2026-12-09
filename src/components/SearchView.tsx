@@ -41,7 +41,7 @@ export default function SearchView({ locale, lang, country, currency }: { locale
   const input = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    fetch(`/search/${locale}.json`)
+    fetch(`/api/search/${locale}`)
       .then((r) => r.json())
       .then(setDocs)
       .catch(() => setDocs([]));

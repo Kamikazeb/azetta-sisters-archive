@@ -4,30 +4,35 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import CollectionBrowser, { type BrowseItem } from "@/components/CollectionBrowser";
 import ProductCard from "@/components/ProductCard";
-import { alternates, getCatalog, getCollection, href, productsIn, storefronts } from "@/lib/catalog";
+import { alternates, getCatalog, href, storefronts } from "@/lib/catalog";
+import { findCollection, findProduct, getShop, productsInCollection } from "@/lib/shop";
 import { t } from "@/lib/i18n";
 import { img, toCard } from "@/lib/view";
 
-export const dynamicParams = false;
+// New products and collections created in the admin render on first visit.
+export const dynamicParams = true;
+export const revalidate = 300;
 
-export function generateStaticParams() {
-  return storefronts().flatMap((s) => getCatalog(s.id).collections.map((c) => ({ locale: s.id, handle: c.handle })));
+export async function generateStaticParams() {
+  const out: { locale: string; handle: string }[] = [];
+  for (const s of storefronts()) for (const x of (await getShop(s.id)).collections) out.push({ locale: s.id, handle: x.handle });
+  return out;
 }
 
 type P = { params: Promise<{ locale: string; handle: string }> };
 
-function collectionTitle(locale: string, handle: string) {
+async function collectionTitle(locale: string, handle: string) {
   const c = getCatalog(locale);
-  const col = getCollection(locale, handle);
+  const col = await findCollection(locale, handle);
   return col?.title || t(c.storefront.lang).allPieces;
 }
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { locale, handle } = await params;
-  const col = getCollection(locale, handle);
+  const col = (await findCollection(locale, handle));
   if (!col) return {};
   return {
-    title: col.seoTitle?.replace(/\s[|–]\sTarakna Sisters$/, "") ?? collectionTitle(locale, handle),
+    title: col.seoTitle?.replace(/\s[|–]\sTarakna Sisters$/, "") ?? (await collectionTitle(locale, handle)),
     description: col.seoDescription ?? undefined,
     alternates: { canonical: href(locale, `/collections/${handle}`), languages: alternates(`/collections/${handle}`) },
     openGraph: col.image ? { images: [img(col.image)!] } : undefined,
@@ -49,12 +54,13 @@ function buckets(prices: number[]): number[] {
 export default async function CollectionPage({ params }: P) {
   const { locale, handle } = await params;
   const c = getCatalog(locale);
-  const col = getCollection(locale, handle);
+  const shop = await getShop(locale);
+  const col = (await findCollection(locale, handle));
   if (!col) notFound();
   const sf = c.storefront;
   const s = t(sf.lang);
-  const products = productsIn(locale, col);
-  const lines = c.collections.filter((x) => x.kind === "line");
+  const products = (await productsInCollection(locale, col));
+  const lines = shop.collections.filter((x) => x.kind === "line");
   const lineTitles = Object.fromEntries(lines.map((l) => [l.handle, l.title]));
   const lineSet = new Set(lines.map((l) => l.handle));
 
@@ -72,7 +78,7 @@ export default async function CollectionPage({ params }: P) {
       published: p.publishedAt,
     };
   });
-  const title = collectionTitle(locale, handle);
+  const title = (await collectionTitle(locale, handle));
   // Lead paragraph up front; the rest of the source description stays one click away.
   const cut = col.descriptionHtml.indexOf("</p>");
   const lead = cut > 0 ? col.descriptionHtml.slice(0, cut + 4) : col.descriptionHtml;

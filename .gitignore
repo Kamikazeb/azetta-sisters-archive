@@ -6,6 +6,7 @@ archive/
 *.zip
 # local
 .env*
+!.env.example
 *.log
 /test-results/
 next-env.d.ts

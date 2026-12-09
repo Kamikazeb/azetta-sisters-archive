@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { formatPrice } from "@/lib/format";
 import { t } from "@/lib/i18n";
 import type { ProductOption, Variant } from "@/lib/types";
+import { ts } from "@/lib/i18n-shop";
 import { useBag } from "./Bag";
 
 type Props = {
@@ -16,11 +17,16 @@ type Props = {
   variants: Variant[];
   specs: { label: string; value: string }[];
   snapshot: string;
+  /** Data comes from the shop backend (orders possible), not the imported snapshot. */
+  live: boolean;
 };
 
 export default function ProductBuy(p: Props) {
   const s = t(p.lang);
-  const { add, showToast } = useBag();
+  const shop = ts(p.lang);
+  const bag = useBag();
+  const canBuy = p.live && bag.live;
+  const [adding, setAdding] = useState(false);
   const first = p.variants.find((v) => v.available !== false) ?? p.variants[0];
   const [sel, setSel] = useState<string[]>(first?.options ?? []);
   const variant = useMemo(() => p.variants.find((v) => v.options.every((o, i) => o === sel[i])) ?? (p.variants.length === 1 ? p.variants[0] : undefined), [sel, p.variants]);
@@ -71,18 +77,23 @@ export default function ProductBuy(p: Props) {
         <button
           type="button"
           className="btn"
-          disabled={!variant || variant.available === false}
-          onClick={() => {
-            if (!variant) return;
-            add({ locale: p.locale, handle: p.handle, variantId: variant.id, title: p.title, variantTitle: variant.options.join(" / "), price: variant.price, image: p.image });
-            showToast(s.addedToBag);
+          disabled={!variant || variant.available === false || !canBuy || adding}
+          aria-busy={adding}
+          onClick={async () => {
+            if (!variant || !canBuy) return;
+            setAdding(true);
+            const ok = await bag.add(String(variant.id));
+            setAdding(false);
+            bag.showToast(ok ? s.addedToBag : shop.shopUnavailable);
           }}
         >
-          {variant?.available === false ? s.soldOut : s.addToBag}
+          {variant?.available === false ? s.soldOut : adding ? shop.loading : s.addToBag}
         </button>
-        <p className="notice" style={{ margin: 0 }}>
-          {s.commerceInactive}
-        </p>
+        {!canBuy && (
+          <p className="notice" style={{ margin: 0 }}>
+            {shop.shopUnavailable}
+          </p>
+        )}
       </div>
 
       <dl className="specs">
@@ -105,9 +116,11 @@ export default function ProductBuy(p: Props) {
           </>
         )}
       </dl>
-      <p className="muted" style={{ fontSize: "0.78rem", margin: 0 }}>
-        {p.snapshot}
-      </p>
+      {!p.live && (
+        <p className="muted" style={{ fontSize: "0.78rem", margin: 0 }}>
+          {p.snapshot}
+        </p>
+      )}
     </div>
   );
 }

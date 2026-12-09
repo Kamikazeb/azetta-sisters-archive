@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import InactiveForm from "@/components/InactiveForm";
+import ContactForm from "@/components/ContactForm";
 import { alternates, getCatalog, href, storefronts } from "@/lib/catalog";
 import { t } from "@/lib/i18n";
 import { img } from "@/lib/view";
@@ -64,7 +64,7 @@ export default async function ContentPageRoute({ params }: P) {
       <div className="wrap" style={{ paddingBottom: "clamp(3rem,6vw,6rem)" }}>
         <div className={p.hasForm && p.formFields.length > 1 ? "two-col" : undefined}>
           {p.bodyHtml && <div className="prose" dangerouslySetInnerHTML={{ __html: p.bodyHtml }} />}
-          {p.hasForm && p.formFields.length > 1 && <InactiveForm fields={p.formFields} note={s.formInactive} send={s.send} email={email} />}
+          {p.hasForm && p.formFields.length > 1 && <ContactForm fields={p.formFields} kind={p.handle === "sur-mesure" ? "bespoke" : "contact"} lang={c.storefront.lang} send={s.send} email={email} inactiveNote={s.formInactive} />}
         </div>
       </div>
     </>

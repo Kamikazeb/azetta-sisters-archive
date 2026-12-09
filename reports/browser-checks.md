@@ -1,6 +1,6 @@
 # Browser checks
 
-Server: http://localhost:3000 · 2026-12-09T17:14:33.136Z · Chromium (desktop 1440×900, iPhone 13 emulation)
+Server: http://localhost:3000 · 2026-12-09T18:50:29.205Z · Chromium (desktop 1440×900, iPhone 13 emulation)
 
 | check | result | detail |
 |---|---|---|
@@ -18,9 +18,9 @@ Server: http://localhost:3000 · 2026-12-09T17:14:33.136Z · Chromium (desktop 1
 | desktop: pagination (source ?page=2 URL) shows the next 24 | pass | pages: 11 |
 | desktop: product gallery navigates | pass | 1 / 2 → 2 / 2 |
 | desktop: variant selection updates price and dimensions | pass | €200 → €900 |
-| desktop: add to bag works locally; checkout stays disabled | pass |  |
+| desktop: add to bag fills the cart and links to checkout | pass |  |
 | desktop: search finds products and journal | pass | zouak: 2, medina: 28 |
-| desktop: contact form is rendered but inactive | pass |  |
+| desktop: contact form is rendered and active | pass |  |
 | desktop: no console errors | pass |  |
 | mobile: home renders without overflow | pass | Tapis berbères en laine |
 | mobile: collection renders without overflow | pass | Tous nos tapis |
@@ -34,7 +34,7 @@ Server: http://localhost:3000 · 2026-12-09T17:14:33.136Z · Chromium (desktop 1
 | mobile: filter drawer applies a filter | pass | 249 pieces → 221 pieces |
 | mobile: product gallery navigates | pass | 1 / 2 → 2 / 2 |
 | mobile: variant selection updates price and dimensions | pass | €200 → €900 |
-| mobile: add to bag works locally; checkout stays disabled | pass |  |
+| mobile: add to bag fills the cart and links to checkout | pass |  |
 | mobile: search finds products and journal | pass | zouak: 2, medina: 28 |
-| mobile: contact form is rendered but inactive | pass |  |
+| mobile: contact form is rendered and active | pass |  |
 | mobile: no console errors | pass |  |

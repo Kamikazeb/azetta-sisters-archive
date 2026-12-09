@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import ProductCard from "@/components/ProductCard";
 import { alternates, getCatalog, href, storefronts } from "@/lib/catalog";
+import { findCollection, findProduct, getShop, productsInCollection } from "@/lib/shop";
 import { t } from "@/lib/i18n";
 import { img, toCard } from "@/lib/view";
 
@@ -30,6 +31,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
 export default async function ArticlePage({ params }: P) {
   const { locale, blog, article } = await params;
   const c = getCatalog(locale);
+  const shop = await getShop(locale);
   const a = find(locale, blog, article);
   if (!a) notFound();
   const s = t(c.storefront.lang);
@@ -38,7 +40,7 @@ export default async function ArticlePage({ params }: P) {
   const others = c.articles.filter((x) => x.handle !== a.handle);
   // Products linked from the article body, shown as "shop the story".
   const linked = [...a.bodyHtml.matchAll(/\/products\/([\w-]+)/g)].map((m) => m[1]);
-  const shop = [...new Set(linked)].map((h) => c.products.find((p) => p.handle === h)).filter(Boolean).slice(0, 4);
+  const shopTheStory = [...new Set(linked)].map((h) => shop.products.find((p) => p.handle === h)).filter(Boolean).slice(0, 4);
 
   return (
     <article>
@@ -72,10 +74,10 @@ export default async function ArticlePage({ params }: P) {
       <div className="wrap">
         <div className="prose prose-center" dangerouslySetInnerHTML={{ __html: a.bodyHtml }} />
       </div>
-      {shop.length > 0 && (
+      {shopTheStory.length > 0 && (
         <section className="wrap section" aria-label={s.products}>
           <div className="grid">
-            {shop.map((p) => (
+            {shopTheStory.map((p) => (
               <ProductCard key={p!.handle} p={toCard(p!)} locale={locale} lang={sf.lang} country={sf.country} />
             ))}
           </div>

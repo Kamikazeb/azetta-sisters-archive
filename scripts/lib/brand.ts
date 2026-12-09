@@ -12,6 +12,8 @@ export const BRAND = {
   word: "Tarakna",
   email: "info@taraknasisters.com",
   domain: "www.taraknasisters.com",
+  /** Custom-order (sur-mesure) contact line. */
+  customOrderPhone: "+33 6 59 16 17 29",
 };
 
 /** Keys whose values record where data came from; never shown on the site. */
@@ -26,6 +28,8 @@ export function rebrandText(s: string): string {
       .replace(/azettasisters@gmail\.com/gi, BRAND.email)
       .replace(/(?:https?:\/\/)?(?:www\.)?azettasisters\.com/gi, BRAND.domain)
       .replace(/@azetta_sisters/gi, "")
+      // Sur-mesure page contact (the only place the number is written "+33 (0) …").
+      .replace(/\+33 \(0\) 6 30 23 83 06/g, BRAND.customOrderPhone)
       // Old name written in Tifinagh.
       .replace(/\s*\(ⴰⵥⵟⵟⴰ\)/g, "")
       .replace(/ⴰⵥⵟⵟⴰ/g, "")

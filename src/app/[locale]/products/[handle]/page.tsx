@@ -4,29 +4,34 @@ import type { Metadata } from "next";
 import ProductBuy from "@/components/ProductBuy";
 import ProductCard from "@/components/ProductCard";
 import ProductGallery from "@/components/ProductGallery";
-import { alternates, getCatalog, getProduct, href, storefronts } from "@/lib/catalog";
+import { alternates, getCatalog, href, storefronts } from "@/lib/catalog";
+import { findCollection, findProduct, getShop, productsInCollection } from "@/lib/shop";
 import { formatDate } from "@/lib/format";
 import { t } from "@/lib/i18n";
 import { img, toCard } from "@/lib/view";
 
-export const dynamicParams = false;
+// New products and collections created in the admin render on first visit.
+export const dynamicParams = true;
+export const revalidate = 300;
 
-export function generateStaticParams() {
-  return storefronts().flatMap((s) => getCatalog(s.id).products.map((p) => ({ locale: s.id, handle: p.handle })));
+export async function generateStaticParams() {
+  const out: { locale: string; handle: string }[] = [];
+  for (const s of storefronts()) for (const x of (await getShop(s.id)).products) out.push({ locale: s.id, handle: x.handle });
+  return out;
 }
 
 type P = { params: Promise<{ locale: string; handle: string }> };
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { locale, handle } = await params;
-  const p = getProduct(locale, handle);
+  const p = (await findProduct(locale, handle));
   if (!p) return {};
   return {
     title: p.seoTitle?.replace(/\s[|–]\sTarakna Sisters$/, "") ?? p.title,
     description: p.seoDescription ?? p.excerpt,
     alternates: {
       canonical: href(locale, `/products/${handle}`),
-      languages: alternates(`/products/${handle}`, (l) => !!getProduct(l, handle)),
+      languages: alternates(`/products/${handle}`),
     },
     openGraph: { title: p.title, images: p.images[0] ? [img(p.images[0])!] : undefined },
   };
@@ -37,13 +42,14 @@ const STYLE_LABELS: Record<string, string> = { azilal: "Azilal", "beni-ouarain":
 export default async function ProductPage({ params }: P) {
   const { locale, handle } = await params;
   const c = getCatalog(locale);
-  const p = getProduct(locale, handle);
+  const shop = await getShop(locale);
+  const p = (await findProduct(locale, handle));
   if (!p) notFound();
   const sf = c.storefront;
   const s = t(sf.lang);
   const L = (x: string) => href(locale, x);
-  const lines = c.collections.filter((x) => x.kind === "line" && p.collections.includes(x.handle));
-  const primary = lines[0] ?? c.collections.find((x) => p.collections.includes(x.handle) && x.kind !== "all");
+  const lines = shop.collections.filter((x) => x.kind === "line" && p.collections.includes(x.handle));
+  const primary = lines[0] ?? shop.collections.find((x) => p.collections.includes(x.handle) && x.kind !== "all");
 
   const specs: { label: string; value: string }[] = [];
   if (p.dimensionNotes.length) specs.push({ label: s.dimensions, value: p.dimensionNotes.join(" · ") });
@@ -52,7 +58,7 @@ export default async function ProductPage({ params }: P) {
   if (lines.length) specs.push({ label: s.lines, value: lines.map((l) => l.title).join(", ") });
   if (p.category) specs.push({ label: s.type, value: p.category });
 
-  const byHandle = new Map(c.products.map((x) => [x.handle, x]));
+  const byHandle = new Map(shop.products.map((x) => [x.handle, x]));
   const related = (primary?.productHandles ?? [])
     .filter((h) => h !== p.handle)
     .map((h) => byHandle.get(h))
@@ -124,6 +130,7 @@ export default async function ProductPage({ params }: P) {
             variants={p.variants}
             specs={specs}
             snapshot={s.priceSnapshot(formatDate(c.capturedAt, sf.lang, sf.country))}
+            live={shop.live}
           />
           {p.descriptionHtml && (
             <details className="accordion" open>

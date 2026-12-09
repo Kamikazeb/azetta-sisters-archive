@@ -1,9 +1,13 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { alternates, getCatalog, href } from "@/lib/catalog";
+import { findCollection, findProduct, getShop, productsInCollection } from "@/lib/shop";
 import { t } from "@/lib/i18n";
 import { img } from "@/lib/view";
 
+
+/** Product data comes from the shop backend: refresh at least every 5 minutes. */
+export const revalidate = 300;
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const s = t(getCatalog(locale).storefront.lang);
@@ -13,9 +17,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function Collections({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const c = getCatalog(locale);
+  const shop = await getShop(locale);
   const s = t(c.storefront.lang);
   const L = (p: string) => href(locale, p);
-  const visible = c.collections.filter((x) => x.kind !== "all" && x.productHandles.length);
+  const visible = shop.collections.filter((x) => x.kind !== "all" && x.productHandles.length);
   const groups = [
     { title: s.shop, items: visible.filter((x) => x.kind === "category") },
     { title: s.lines, items: visible.filter((x) => x.kind === "line") },

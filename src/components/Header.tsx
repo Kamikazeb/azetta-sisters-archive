@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { t } from "@/lib/i18n";
 import { localePath } from "@/lib/format";
 import { useBag } from "./Bag";
-import { BagIcon, CloseIcon, GlobeIcon, MenuIcon, SearchIcon } from "./Icons";
+import { BagIcon, CloseIcon, GlobeIcon, MenuIcon, SearchIcon, UserIcon } from "./Icons";
 
 export type NavData = {
   locale: string;
@@ -135,13 +135,13 @@ export default function Header({ nav }: { nav: NavData }) {
           <div className="header-tools">
             <nav aria-label={s.story} className="only-desktop">
               <ul className="nav-primary" style={{ marginRight: "1rem" }}>
-                <li>
+                <li className="nav-extra">
                   <Link href={L(`/blogs/infos`)} aria-current={active("/blogs/infos")}>
                     {s.journal}
                   </Link>
                 </li>
                 {nav.pages.story && (
-                  <li>
+                  <li className="nav-extra">
                     <Link href={L(`/pages/${nav.pages.story}`)} aria-current={active(`/pages/${nav.pages.story}`)}>
                       {s.story}
                     </Link>
@@ -161,6 +161,9 @@ export default function Header({ nav }: { nav: NavData }) {
             </button>
             <Link className="icon-btn" href={L("/search")} aria-label={s.search}>
               <SearchIcon />
+            </Link>
+            <Link className="icon-btn" href={L("/account")} aria-label={s.account}>
+              <UserIcon />
             </Link>
             <Link className="icon-btn" href={L("/cart")} aria-label={`${s.bag} (${count})`}>
               <BagIcon />
@@ -278,6 +281,9 @@ export default function Header({ nav }: { nav: NavData }) {
                       <Link href={L(`/pages/${nav.pages.contact}`)}>{s.contact}</Link>
                     </li>
                   )}
+                  <li>
+                    <Link href={L("/account")}>{s.account}</Link>
+                  </li>
                 </ul>
               </nav>
               <button

@@ -2,13 +2,18 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import ProductCard from "@/components/ProductCard";
 import { alternates, getCatalog, href } from "@/lib/catalog";
+import { findCollection, findProduct, getShop, productsInCollection } from "@/lib/shop";
 import { t } from "@/lib/i18n";
 import { img, toCard } from "@/lib/view";
 import type { Product } from "@/lib/types";
 
+
+/** Product data comes from the shop backend: refresh at least every 5 minutes. */
+export const revalidate = 300;
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const c = getCatalog(locale);
+  const shop = await getShop(locale);
   return {
     title: { absolute: c.home.seoTitle ?? "Tarakna Sisters" },
     description: c.home.seoDescription ?? undefined,
@@ -31,11 +36,12 @@ function Accent({ text }: { text: string }) {
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const c = getCatalog(locale);
+  const shop = await getShop(locale);
   const sf = c.storefront;
   const s = t(sf.lang);
   const L = (p: string) => href(locale, p);
   const sec = (type: string) => c.home.sections.find((x) => x.type === type);
-  const byHandle = new Map(c.products.map((p) => [p.handle, p]));
+  const byHandle = new Map(shop.products.map((p) => [p.handle, p]));
 
   const slideshow = sec("slideshow");
   const story = sec("image-with-text-block");
@@ -48,14 +54,14 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const curated: Product[] = [];
   const push = (p?: Product) => p && !curated.includes(p) && p.images.length && curated.push(p);
   featured?.products.forEach((h) => push(byHandle.get(h)));
-  const lines = c.collections.filter((x) => x.kind === "line" && x.productHandles.length);
+  const lines = shop.collections.filter((x) => x.kind === "line" && x.productHandles.length);
   for (const l of lines) push(byHandle.get(l.productHandles[0]));
   const picks = curated.slice(0, 8);
 
   const heroA = slideshow?.image ?? picks[0]?.images[0] ?? null;
   const heroB = picks.find((p) => p.images[0] && img(p.images[0]) !== img(heroA))?.images[0] ?? null;
   const tiles = (collectionList?.collections.length
-    ? collectionList.collections.map((h) => c.collections.find((x) => x.handle === h)).filter(Boolean)
+    ? collectionList.collections.map((h) => shop.collections.find((x) => x.handle === h)).filter(Boolean)
     : lines) as typeof lines;
   const tileList = [...new Set([...tiles, ...lines])].filter((x) => x.image && x.productHandles.length).slice(0, 10);
 

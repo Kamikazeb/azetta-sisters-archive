@@ -1,59 +1,114 @@
 "use client";
 import Link from "next/link";
+import { useState } from "react";
 import { formatPrice, localePath } from "@/lib/format";
 import { t } from "@/lib/i18n";
+import { ts } from "@/lib/i18n-shop";
+import { money } from "@/lib/medusa-client";
+import { localImage } from "@/lib/medusa-config";
 import { useBag } from "./Bag";
+import CartTotals from "./CartTotals";
 
 export default function BagView({ locale, lang, country, currency }: { locale: string; lang: string; country: string; currency: string }) {
   const s = t(lang);
-  const { items, remove } = useBag();
-  // Prices are per storefront; only lines added in this storefront's currency are summed.
-  const lines = items.filter((i) => !i.price || i.price.currency === currency);
-  const other = items.length - lines.length;
-  const subtotal = lines.reduce((a, b) => a + (b.price?.amount ?? 0) * b.qty, 0);
+  const shop = ts(lang);
+  const { cart, ready, busy, live, setQty, remove, applyPromo, removePromo } = useBag();
+  const [code, setCode] = useState("");
+  const [promoError, setPromoError] = useState<string | null>(null);
+  const items = cart?.items ?? [];
+  const cur = cart?.currency_code ?? currency;
+  const fmt = (a: number) => formatPrice(money(a, cur), lang, country);
+
+  if (!live) return <p className="notice">{shop.shopUnavailable}</p>;
+  if (!ready) return <p className="muted">{shop.loading}</p>;
+
   return (
-    <div className="two-col" style={{ alignItems: "start" }}>
+    <div className="two-col" style={{ alignItems: "start" }} aria-busy={busy}>
       <div>
         {items.length === 0 ? (
-          <p className="display-s">{s.bagEmpty}</p>
+          <>
+            <p className="display-s">{s.bagEmpty}</p>
+            <Link href={localePath(locale, "/collections/all")} className="link-arrow">
+              {s.continueShopping}
+            </Link>
+          </>
         ) : (
           <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
             {items.map((i) => (
-              <li key={i.key} className="bag-line">
-                {i.image ? <img src={i.image} alt="" width={72} /> : <span />}
+              <li key={i.id} className="bag-line">
+                {i.thumbnail ? <img src={localImage(i.thumbnail)!} alt="" width={72} /> : <span />}
                 <div>
-                  <Link href={localePath(i.locale, `/products/${i.handle}`)} className="display-s" style={{ textDecoration: "none" }}>
-                    {i.title}
+                  <Link href={localePath(locale, `/products/${i.product_handle}`)} className="display-s" style={{ textDecoration: "none" }}>
+                    {i.product_title ?? i.title}
                   </Link>
-                  <div className="muted" style={{ fontSize: "0.88rem" }}>
-                    {i.variantTitle} {i.qty > 1 ? `× ${i.qty}` : ""}
+                  {i.variant_title && i.variant_title !== "Default" && i.variant_title !== (i.product_title ?? i.title) && (
+                    <div className="muted" style={{ fontSize: "0.88rem" }}>
+                      {i.variant_title}
+                    </div>
+                  )}
+                  <div className="qty" role="group" aria-label={shop.quantity}>
+                    <button type="button" onClick={() => setQty(i.id, i.quantity - 1)} disabled={busy} aria-label={shop.decrease}>
+                      −
+                    </button>
+                    <span aria-live="polite">{i.quantity}</span>
+                    <button type="button" onClick={() => setQty(i.id, i.quantity + 1)} disabled={busy} aria-label={shop.increase}>
+                      +
+                    </button>
+                    <button type="button" onClick={() => remove(i.id)} className="text-button" disabled={busy}>
+                      {s.remove}
+                    </button>
                   </div>
-                  <button type="button" onClick={() => remove(i.key)} className="link-arrow" style={{ background: "none", border: 0, borderBottom: "1px solid", marginTop: "0.5rem", cursor: "pointer", fontSize: "0.7rem" }}>
-                    {s.remove}
-                  </button>
                 </div>
-                <div>{formatPrice(i.price ? { ...i.price, amount: i.price.amount * i.qty } : null, lang, country)}</div>
+                <div>{fmt(i.subtotal ?? i.unit_price * i.quantity)}</div>
               </li>
             ))}
           </ul>
         )}
       </div>
-      <aside style={{ background: "var(--paper)", padding: "clamp(1.5rem,3vw,2.5rem)", display: "grid", gap: "1.25rem" }}>
-        <div style={{ display: "flex", justifyContent: "space-between" }} className="display-s">
-          <span>{s.subtotal}</span>
-          <span>{formatPrice({ amount: subtotal, currency }, lang, country)}</span>
-        </div>
-        {other > 0 && <p className="muted" style={{ margin: 0, fontSize: "0.85rem" }}>+ {other} × (≠ {currency})</p>}
-        <button type="button" className="btn" disabled aria-describedby="checkout-note">
-          {s.checkout}
-        </button>
-        <p id="checkout-note" className="notice" style={{ margin: 0 }}>
-          {s.commerceInactive}
-        </p>
-        <Link href={localePath(locale, "/collections/all")} className="link-arrow" style={{ justifySelf: "start" }}>
-          {s.continueShopping}
-        </Link>
-      </aside>
+      {items.length > 0 && cart && (
+        <aside className="summary-box">
+          <form
+            className="promo"
+            onSubmit={async (e) => {
+              e.preventDefault();
+              if (!code.trim()) return;
+              const err = await applyPromo(code);
+              setPromoError(err ? shop.promoInvalid : null);
+              if (!err) setCode("");
+            }}
+          >
+            <label htmlFor="promo">{shop.promoCode}</label>
+            <div>
+              <input id="promo" value={code} onChange={(e) => setCode(e.target.value)} autoComplete="off" aria-invalid={!!promoError} aria-describedby={promoError ? "promo-error" : undefined} />
+              <button type="submit" className="btn btn-ghost" disabled={busy || !code.trim()}>
+                {shop.apply}
+              </button>
+            </div>
+            {promoError && (
+              <p id="promo-error" className="field-error" role="alert">
+                {promoError}
+              </p>
+            )}
+          </form>
+          {cart.promotions
+            .filter((p) => p.code)
+            .map((p) => (
+              <p key={p.id} className="chip-line">
+                <span>{p.code}</span>
+                <button type="button" className="text-button" onClick={() => removePromo(p.code!)}>
+                  {shop.removeCode}
+                </button>
+              </p>
+            ))}
+          <CartTotals cart={cart} lang={lang} country={country} shippingKnown={false} />
+          <Link href={localePath(locale, "/checkout")} className="btn" aria-disabled={busy}>
+            {s.checkout}
+          </Link>
+          <Link href={localePath(locale, "/collections/all")} className="link-arrow" style={{ justifySelf: "start" }}>
+            {s.continueShopping}
+          </Link>
+        </aside>
+      )}
     </div>
   );
 }

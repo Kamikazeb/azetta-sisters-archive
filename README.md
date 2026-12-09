@@ -2,6 +2,8 @@
 
 A new storefront for **Tarakna Sisters** — handwoven Berber rugs and Moroccan home decor — built with **Next.js 15 + TypeScript**. The full public catalog and published content from all **13 regional storefronts** of the previous site (www.azettasisters.com, the import source) is carried over by a repeatable importer, and the site gets a new editorial design of its own.
 
+The shop runs on its own **[Medusa](https://medusajs.com) backend** (`backend/`), with **PayPal** checkout, customer accounts, promotions, order emails in 9 languages and an admin dashboard for orders, products, customers and messages. **To put it online, follow [docs/DEPLOY.md](docs/DEPLOY.md).**
+
 | | |
 |---|---|
 | Source pages captured | **4,121** (+13 source URLs that return 404 = the archive's 4,134 entries) |
@@ -10,6 +12,7 @@ A new storefront for **Tarakna Sisters** — handwoven Berber rugs and Moroccan 
 | Editorial | 12 pages · journal with 3 articles · 7 policies, in every storefront |
 | Routes | **4,121 / 4,121** captured pages have a working route at their original URL (`reports/routes.md`) |
 | Browser checks | **34 / 34** pass on desktop and mobile (`reports/browser-checks.md`) |
+| Shop flow | **14 / 14**: bag, discount code, checkout, PayPal, confirmation, accounts, forms, USD pricing (`scripts/e2e-shop.ts`) |
 
 ![Homepage](docs/screenshots/desktop-home.webp)
 
@@ -17,9 +20,11 @@ A new storefront for **Tarakna Sisters** — handwoven Berber rugs and Moroccan 
 
 ```bash
 npm install
-npm run build      # statically generates ~4,100 pages from data/catalog (about 40 s)
+npm run build      # statically generates ~4,100 pages
 npm start          # http://localhost:3000
 ```
+
+Without backend settings (`.env.local`, see `.env.example`), the site builds from the imported catalog in `data/catalog/` and shows ordering as unavailable. With the backend running (see [`backend/README.md`](backend/README.md)), products, prices and collections come from it and refresh every 5 minutes, or immediately when edited in the admin.
 
 The repository already includes the imported catalog (`data/catalog/`), the web-ready photography (`public/media/`) and the search indexes (`public/search/`), so you can build without network access or the archive. For development, run `npm run dev`.
 
@@ -114,7 +119,9 @@ npm run build
 | `/blogs/infos`, `/blogs/infos/[article]` | Journal layouts. Articles get a "shop the story" row |
 | `/pages/[handle]`, `/policies/[handle]` | All editorial pages and policies |
 | `/search` | Client-side search over products, collections, journal articles and pages |
-| `/cart`, `/account` | Inactive commerce (see below) |
+| `/cart` | Bag: quantities, discount codes, totals in the storefront's currency |
+| `/checkout`, `/order/[id]` | Address → delivery method → PayPal, then the order confirmation |
+| `/account`, `/account/reset` | Sign in, register, password reset, order history, details |
 
 Every source URL keeps its path. `npm run verify:routes` requests both the storefront route and the original source path for all 4,121 captured pages. Paths that changed redirect:
 
@@ -123,15 +130,14 @@ Every source URL keeps its path. `npm run verify:routes` requests both the store
 | `/collections/x/products/y` | `/products/y` |
 | `/blogs/infos/tagged/…` | `/blogs/infos` |
 | `/collections/vendors?q=…` | `/collections/all` |
-| `/account/*` | `/account` |
-| `/checkout` | `/cart` |
+| `/account/*` (Shopify account pages) | `/account` |
 | `/fr/*` | `/*` |
 
 The same rules apply under every locale prefix.
 
 **Region & language switcher.** It lists all 13 storefronts with their currencies, and switching keeps you on the same product or page. Each page emits `hreflang` alternates and sets `<html lang>` (for example `en-US`).
 
-**Commerce is inactive until a backend is connected.** "Add to bag" stores items in `localStorage` only, and checkout is disabled, with a notice explaining why. Accounts show a placeholder. Source forms (contact, bespoke request, newsletter) are rendered with their original fields but disabled, and point readers to email instead. Nothing is submitted anywhere. To connect a commerce backend, replace `src/components/Bag.tsx` (the bag API) and the disabled checkout button in `src/components/BagView.tsx`.
+**Commerce.** The bag is a Medusa cart in the storefront's region (EUR, USD, CAD or CHF). Checkout collects the address, offers the delivery methods for that country and pays with PayPal Buttons; the backend verifies the amount with PayPal before it creates the order. Customers can create an account to see their orders; orders placed while signed in are linked to it. The contact, custom-order and newsletter forms save to the backend (admin → *Messages*) and email the shop. Product data is cached for 5 minutes and refreshed by the backend on every catalog change (`/api/revalidate`). If the backend is unreachable, pages fall back to the imported snapshot and ordering is disabled.
 
 ## Design
 
@@ -169,6 +175,7 @@ npm run typecheck
 npm run build && npm start &      # then, in another shell:
 npm run verify:routes             # every captured page → route (writes reports/routes.md)
 npm run test:e2e                  # Playwright checks, desktop + mobile (writes reports/browser-checks.md, screenshots/)
+npx tsx scripts/e2e-shop.ts       # full order flow; needs the backend + PayPal mock (see backend/README.md)
 ```
 
 `test:e2e` uses the `playwright` package. If your machine has no Chromium for it, run `npx playwright install chromium` once.
@@ -186,7 +193,8 @@ Full details are in [`reports/coverage.md`](reports/coverage.md).
 - **Alt text:** the source uses French alt text in every locale. It is preserved as-is.
 - **Compare-at (sale) prices:** the source exposes these only in EUR. No product currently has one.
 - **Collection counts:** `collections.json` declares more products than the public listings show (for example `les-sisters-en-shineshine`: 93 declared, 84 listed). The extra products are not published to the online store, so membership follows the public listing.
-- **Not reproduced:** customer accounts, the cart and checkout, form submissions, and the newsletter, which are deliberately inactive. Also Shopify-only views (vendor/type filter pages and tag archives), which redirect as listed above.
+- **Not migrated:** orders and customer accounts from the previous Shopify shop. Customers create a new account.
+- **Not reproduced:** Shopify-only views (vendor/type filter pages and tag archives), which redirect as listed above.
 
 ## Project layout
 
@@ -196,12 +204,16 @@ scripts/
   import.ts            archive → normalized catalog, media, search, coverage report
   verify-routes.ts     route coverage check against a running server
   browser-check.ts     Playwright desktop/mobile checks
+  e2e-shop.ts          Playwright order flow against the backend
   lib/                 shared config (storefronts, URL classification) and asset keys
 src/
   app/[locale]/…       routes (French is served at / via middleware)
   components/          header, gallery, variant picker, collection browser, search, bag
-  lib/                 catalog loaders, schema types, i18n, formatting
+  lib/                 shop data (shop.ts, from the backend), backend client, catalog loaders, i18n
   middleware.ts        locale routing + redirects
+backend/               Medusa shop backend + admin (see backend/README.md)
+deploy/                server deploy script, PM2 and nginx config (see docs/DEPLOY.md)
+docs/DEPLOY.md         putting the shop online on the dedicated server
 data/catalog/          imported catalog (committed)
 public/media/          imported photography (committed)
 reports/               coverage, route and browser-check reports

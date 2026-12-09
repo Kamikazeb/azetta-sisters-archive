@@ -6,7 +6,8 @@
  *
  * Covers desktop and mobile layouts, navigation (mega menu, mobile drawer,
  * region switcher), collection filters/sort/pagination, the product gallery and
- * variant selection, search, the inactive bag/checkout and inactive forms.
+ * variant selection, search, the bag (Medusa cart) and the contact form.
+ * The full order flow is covered by scripts/e2e-shop.ts.
  * Writes screenshots to screenshots/ and a summary to reports/browser-checks.md.
  */
 import fs from "node:fs";
@@ -170,7 +171,9 @@ async function run(label: "desktop" | "mobile", ctx: BrowserContext) {
       await go("/collections/tous-nos-tapis");
       await page.locator(".card").first().waitFor();
       const p1 = await page.locator(".card-title").first().textContent();
-      await go("/collections/tous-nos-tapis?page=2");
+      // "load", not network idle: Chromium never reports the link prefetches it
+      // cancels when leaving page 1 as finished, so network idle can time out.
+      await page.goto(BASE + "/collections/tous-nos-tapis?page=2", { waitUntil: "load" });
       await page.locator(".pager [aria-current=page]").waitFor();
       const cur = await page.locator(".pager [aria-current=page]").textContent();
       const p2 = await page.locator(".card-title").first().textContent();
@@ -200,13 +203,14 @@ async function run(label: "desktop" | "mobile", ctx: BrowserContext) {
     assert(dims?.includes("200 × 300"), `dims ${dims}`);
     return `${p1} → ${p2}`;
   });
-  await check(`${label}: add to bag works locally; checkout stays disabled`, async () => {
+  await check(`${label}: add to bag fills the cart and links to checkout`, async () => {
     await go("/en/products/medina-vibes-10");
     await page.getByRole("button", { name: "Add to bag" }).click();
     await page.getByRole("status").waitFor();
     await go("/en/cart");
     await page.locator(".bag-line").first().waitFor();
-    assert(await page.getByRole("button", { name: "Checkout" }).isDisabled(), "checkout enabled");
+    const checkout = page.getByRole("link", { name: "Checkout" });
+    assert((await checkout.getAttribute("href"))?.endsWith("/checkout"), "no checkout link");
     await shot(page, `${label}-bag`);
   });
   await check(`${label}: search finds products and journal`, async () => {
@@ -220,10 +224,12 @@ async function run(label: "desktop" | "mobile", ctx: BrowserContext) {
     await shot(page, `${label}-search`);
     return `zouak: ${n}, medina: ${await page.locator(".result-list a").count()}`;
   });
-  await check(`${label}: contact form is rendered but inactive`, async () => {
+  await check(`${label}: contact form is rendered and active`, async () => {
     await go("/en/pages/contact-1");
-    const fs = page.locator("form fieldset[disabled]");
-    assert((await fs.count()) === 1, "form not disabled");
+    const form = page.locator("main form").first();
+    await form.waitFor();
+    assert((await form.locator("fieldset[disabled]").count()) === 0, "form disabled");
+    assert(await form.locator("button[type=submit]").isEnabled(), "submit disabled");
   });
   await check(`${label}: no console errors`, async () => {
     const real = errors.filter((e) => !/favicon|Failed to load resource.*404/.test(e));

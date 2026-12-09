@@ -31,7 +31,7 @@ export type Media = {
 export type Price = { amount: number; currency: string };
 
 export type Variant = {
-  id: number;
+  id: number | string;
   title: string;
   /** Localized option values, in option order. */
   options: string[];
@@ -52,7 +52,7 @@ export type ProductOption = {
 };
 
 export type Product = {
-  id: number;
+  id: number | string;
   handle: string;
   /** Path on the source storefront (for redirects / provenance). */
   sourcePath: string;
