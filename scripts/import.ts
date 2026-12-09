@@ -35,6 +35,7 @@ import {
 } from "./lib/config";
 import { assetKey } from "./lib/assets";
 import { rebrand } from "./lib/brand";
+import { applyStory } from "./lib/story";
 import type {
   Article,
   Collection,
@@ -802,7 +803,8 @@ async function main() {
 
     // Brand normalization (former name, contact email, domain) — see scripts/lib/brand.ts.
     home.sections = home.sections.filter((x) => !x.texts.some((t) => /@azetta_sisters/i.test(t)));
-    catalogs.push(rebrand({ storefront: sf, capturedAt, home, blogTitle, products, collections, pages, articles, policies }));
+    // Brand story (village weavers' cooperative) — see scripts/lib/story.ts.
+    catalogs.push(applyStory(rebrand({ storefront: sf, capturedAt, home, blogTitle, products, collections, pages, articles, policies })));
     console.log(
       `  [${loc.padEnd(5)}] ${products.length} products · ${collections.length} collections · ${pages.length} pages · ${articles.length} articles · ${policies.length} policies · ${sf.currency}`,
     );
