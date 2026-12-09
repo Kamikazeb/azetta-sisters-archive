@@ -1,0 +1,125 @@
+{
+ "source": "https://www.azettasisters.com",
+ "capturedAt": "2026-12-09T15:51:23.388Z",
+ "importedAt": "2026-12-09T16:00:13.910Z",
+ "defaultLocale": "fr",
+ "storefronts": [
+  {
+   "id": "fr",
+   "sourcePrefix": "",
+   "lang": "fr",
+   "country": "FR",
+   "currency": "EUR",
+   "label": "France · Français",
+   "hreflang": "fr"
+  },
+  {
+   "id": "en",
+   "sourcePrefix": "en",
+   "lang": "en",
+   "country": "FR",
+   "currency": "EUR",
+   "label": "Europe · English",
+   "hreflang": "en"
+  },
+  {
+   "id": "de",
+   "sourcePrefix": "de",
+   "lang": "de",
+   "country": "FR",
+   "currency": "EUR",
+   "label": "Europa · Deutsch",
+   "hreflang": "de"
+  },
+  {
+   "id": "es",
+   "sourcePrefix": "es",
+   "lang": "es",
+   "country": "FR",
+   "currency": "EUR",
+   "label": "Europa · Español",
+   "hreflang": "es"
+  },
+  {
+   "id": "it",
+   "sourcePrefix": "it",
+   "lang": "it",
+   "country": "FR",
+   "currency": "EUR",
+   "label": "Europa · Italiano",
+   "hreflang": "it"
+  },
+  {
+   "id": "nl",
+   "sourcePrefix": "nl",
+   "lang": "nl",
+   "country": "FR",
+   "currency": "EUR",
+   "label": "Europa · Nederlands",
+   "hreflang": "nl"
+  },
+  {
+   "id": "pl",
+   "sourcePrefix": "pl",
+   "lang": "pl",
+   "country": "FR",
+   "currency": "EUR",
+   "label": "Europa · Polski",
+   "hreflang": "pl"
+  },
+  {
+   "id": "sv",
+   "sourcePrefix": "sv",
+   "lang": "sv",
+   "country": "FR",
+   "currency": "EUR",
+   "label": "Europa · Svenska",
+   "hreflang": "sv"
+  },
+  {
+   "id": "da",
+   "sourcePrefix": "da",
+   "lang": "da",
+   "country": "FR",
+   "currency": "EUR",
+   "label": "Europa · Dansk",
+   "hreflang": "da"
+  },
+  {
+   "id": "en-us",
+   "sourcePrefix": "en-us",
+   "lang": "en",
+   "country": "US",
+   "currency": "USD",
+   "label": "United States · English",
+   "hreflang": "en-US"
+  },
+  {
+   "id": "en-ca",
+   "sourcePrefix": "en-ca",
+   "lang": "en",
+   "country": "CA",
+   "currency": "CAD",
+   "label": "Canada · English",
+   "hreflang": "en-CA"
+  },
+  {
+   "id": "fr-ca",
+   "sourcePrefix": "fr-ca",
+   "lang": "fr",
+   "country": "CA",
+   "currency": "CAD",
+   "label": "Canada · Français",
+   "hreflang": "fr-CA"
+  },
+  {
+   "id": "fr-ch",
+   "sourcePrefix": "fr-ch",
+   "lang": "fr",
+   "country": "CH",
+   "currency": "CHF",
+   "label": "Suisse · Français",
+   "hreflang": "fr-CH"
+  }
+ ]
+}

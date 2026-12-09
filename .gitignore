@@ -1,0 +1,13 @@
+node_modules/
+.next/
+out/
+# Offline archive (capture output / unpacked ZIP) — never committed
+archive/
+*.zip
+# local
+.env*
+*.log
+/test-results/
+next-env.d.ts
+tsconfig.tsbuildinfo
+/screenshots/

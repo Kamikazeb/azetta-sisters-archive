@@ -1,0 +1,482 @@
+[
+ {
+  "from": "/collections/:collection/products/:product",
+  "to": "/products/:product",
+  "permanent": true,
+  "reason": "collection-scoped product URLs collapse to the canonical product URL"
+ },
+ {
+  "from": "/collections/vendors",
+  "to": "/collections/all",
+  "permanent": true,
+  "reason": "vendor filter pages are not reproduced"
+ },
+ {
+  "from": "/collections/types",
+  "to": "/collections/all",
+  "permanent": true,
+  "reason": "type filter pages are not reproduced"
+ },
+ {
+  "from": "/blogs/:blog/tagged/:tag",
+  "to": "/blogs/:blog",
+  "permanent": true,
+  "reason": "tag archives are merged into the journal"
+ },
+ {
+  "from": "/account/:path*",
+  "to": "/account",
+  "permanent": false,
+  "reason": "customer accounts are inactive until a commerce backend is connected"
+ },
+ {
+  "from": "/checkout",
+  "to": "/cart",
+  "permanent": false,
+  "reason": "checkout is inactive until a commerce backend is connected"
+ },
+ {
+  "from": "/en/collections/:collection/products/:product",
+  "to": "/en/products/:product",
+  "permanent": true,
+  "reason": "collection-scoped product URLs collapse to the canonical product URL"
+ },
+ {
+  "from": "/en/collections/vendors",
+  "to": "/en/collections/all",
+  "permanent": true,
+  "reason": "vendor filter pages are not reproduced"
+ },
+ {
+  "from": "/en/collections/types",
+  "to": "/en/collections/all",
+  "permanent": true,
+  "reason": "type filter pages are not reproduced"
+ },
+ {
+  "from": "/en/blogs/:blog/tagged/:tag",
+  "to": "/en/blogs/:blog",
+  "permanent": true,
+  "reason": "tag archives are merged into the journal"
+ },
+ {
+  "from": "/en/account/:path*",
+  "to": "/en/account",
+  "permanent": false,
+  "reason": "customer accounts are inactive until a commerce backend is connected"
+ },
+ {
+  "from": "/en/checkout",
+  "to": "/en/cart",
+  "permanent": false,
+  "reason": "checkout is inactive until a commerce backend is connected"
+ },
+ {
+  "from": "/de/collections/:collection/products/:product",
+  "to": "/de/products/:product",
+  "permanent": true,
+  "reason": "collection-scoped product URLs collapse to the canonical product URL"
+ },
+ {
+  "from": "/de/collections/vendors",
+  "to": "/de/collections/all",
+  "permanent": true,
+  "reason": "vendor filter pages are not reproduced"
+ },
+ {
+  "from": "/de/collections/types",
+  "to": "/de/collections/all",
+  "permanent": true,
+  "reason": "type filter pages are not reproduced"
+ },
+ {
+  "from": "/de/blogs/:blog/tagged/:tag",
+  "to": "/de/blogs/:blog",
+  "permanent": true,
+  "reason": "tag archives are merged into the journal"
+ },
+ {
+  "from": "/de/account/:path*",
+  "to": "/de/account",
+  "permanent": false,
+  "reason": "customer accounts are inactive until a commerce backend is connected"
+ },
+ {
+  "from": "/de/checkout",
+  "to": "/de/cart",
+  "permanent": false,
+  "reason": "checkout is inactive until a commerce backend is connected"
+ },
+ {
+  "from": "/es/collections/:collection/products/:product",
+  "to": "/es/products/:product",
+  "permanent": true,
+  "reason": "collection-scoped product URLs collapse to the canonical product URL"
+ },
+ {
+  "from": "/es/collections/vendors",
+  "to": "/es/collections/all",
+  "permanent": true,
+  "reason": "vendor filter pages are not reproduced"
+ },
+ {
+  "from": "/es/collections/types",
+  "to": "/es/collections/all",
+  "permanent": true,
+  "reason": "type filter pages are not reproduced"
+ },
+ {
+  "from": "/es/blogs/:blog/tagged/:tag",
+  "to": "/es/blogs/:blog",
+  "permanent": true,
+  "reason": "tag archives are merged into the journal"
+ },
+ {
+  "from": "/es/account/:path*",
+  "to": "/es/account",
+  "permanent": false,
+  "reason": "customer accounts are inactive until a commerce backend is connected"
+ },
+ {
+  "from": "/es/checkout",
+  "to": "/es/cart",
+  "permanent": false,
+  "reason": "checkout is inactive until a commerce backend is connected"
+ },
+ {
+  "from": "/it/collections/:collection/products/:product",
+  "to": "/it/products/:product",
+  "permanent": true,
+  "reason": "collection-scoped product URLs collapse to the canonical product URL"
+ },
+ {
+  "from": "/it/collections/vendors",
+  "to": "/it/collections/all",
+  "permanent": true,
+  "reason": "vendor filter pages are not reproduced"
+ },
+ {
+  "from": "/it/collections/types",
+  "to": "/it/collections/all",
+  "permanent": true,
+  "reason": "type filter pages are not reproduced"
+ },
+ {
+  "from": "/it/blogs/:blog/tagged/:tag",
+  "to": "/it/blogs/:blog",
+  "permanent": true,
+  "reason": "tag archives are merged into the journal"
+ },
+ {
+  "from": "/it/account/:path*",
+  "to": "/it/account",
+  "permanent": false,
+  "reason": "customer accounts are inactive until a commerce backend is connected"
+ },
+ {
+  "from": "/it/checkout",
+  "to": "/it/cart",
+  "permanent": false,
+  "reason": "checkout is inactive until a commerce backend is connected"
+ },
+ {
+  "from": "/nl/collections/:collection/products/:product",
+  "to": "/nl/products/:product",
+  "permanent": true,
+  "reason": "collection-scoped product URLs collapse to the canonical product URL"
+ },
+ {
+  "from": "/nl/collections/vendors",
+  "to": "/nl/collections/all",
+  "permanent": true,
+  "reason": "vendor filter pages are not reproduced"
+ },
+ {
+  "from": "/nl/collections/types",
+  "to": "/nl/collections/all",
+  "permanent": true,
+  "reason": "type filter pages are not reproduced"
+ },
+ {
+  "from": "/nl/blogs/:blog/tagged/:tag",
+  "to": "/nl/blogs/:blog",
+  "permanent": true,
+  "reason": "tag archives are merged into the journal"
+ },
+ {
+  "from": "/nl/account/:path*",
+  "to": "/nl/account",
+  "permanent": false,
+  "reason": "customer accounts are inactive until a commerce backend is connected"
+ },
+ {
+  "from": "/nl/checkout",
+  "to": "/nl/cart",
+  "permanent": false,
+  "reason": "checkout is inactive until a commerce backend is connected"
+ },
+ {
+  "from": "/pl/collections/:collection/products/:product",
+  "to": "/pl/products/:product",
+  "permanent": true,
+  "reason": "collection-scoped product URLs collapse to the canonical product URL"
+ },
+ {
+  "from": "/pl/collections/vendors",
+  "to": "/pl/collections/all",
+  "permanent": true,
+  "reason": "vendor filter pages are not reproduced"
+ },
+ {
+  "from": "/pl/collections/types",
+  "to": "/pl/collections/all",
+  "permanent": true,
+  "reason": "type filter pages are not reproduced"
+ },
+ {
+  "from": "/pl/blogs/:blog/tagged/:tag",
+  "to": "/pl/blogs/:blog",
+  "permanent": true,
+  "reason": "tag archives are merged into the journal"
+ },
+ {
+  "from": "/pl/account/:path*",
+  "to": "/pl/account",
+  "permanent": false,
+  "reason": "customer accounts are inactive until a commerce backend is connected"
+ },
+ {
+  "from": "/pl/checkout",
+  "to": "/pl/cart",
+  "permanent": false,
+  "reason": "checkout is inactive until a commerce backend is connected"
+ },
+ {
+  "from": "/sv/collections/:collection/products/:product",
+  "to": "/sv/products/:product",
+  "permanent": true,
+  "reason": "collection-scoped product URLs collapse to the canonical product URL"
+ },
+ {
+  "from": "/sv/collections/vendors",
+  "to": "/sv/collections/all",
+  "permanent": true,
+  "reason": "vendor filter pages are not reproduced"
+ },
+ {
+  "from": "/sv/collections/types",
+  "to": "/sv/collections/all",
+  "permanent": true,
+  "reason": "type filter pages are not reproduced"
+ },
+ {
+  "from": "/sv/blogs/:blog/tagged/:tag",
+  "to": "/sv/blogs/:blog",
+  "permanent": true,
+  "reason": "tag archives are merged into the journal"
+ },
+ {
+  "from": "/sv/account/:path*",
+  "to": "/sv/account",
+  "permanent": false,
+  "reason": "customer accounts are inactive until a commerce backend is connected"
+ },
+ {
+  "from": "/sv/checkout",
+  "to": "/sv/cart",
+  "permanent": false,
+  "reason": "checkout is inactive until a commerce backend is connected"
+ },
+ {
+  "from": "/da/collections/:collection/products/:product",
+  "to": "/da/products/:product",
+  "permanent": true,
+  "reason": "collection-scoped product URLs collapse to the canonical product URL"
+ },
+ {
+  "from": "/da/collections/vendors",
+  "to": "/da/collections/all",
+  "permanent": true,
+  "reason": "vendor filter pages are not reproduced"
+ },
+ {
+  "from": "/da/collections/types",
+  "to": "/da/collections/all",
+  "permanent": true,
+  "reason": "type filter pages are not reproduced"
+ },
+ {
+  "from": "/da/blogs/:blog/tagged/:tag",
+  "to": "/da/blogs/:blog",
+  "permanent": true,
+  "reason": "tag archives are merged into the journal"
+ },
+ {
+  "from": "/da/account/:path*",
+  "to": "/da/account",
+  "permanent": false,
+  "reason": "customer accounts are inactive until a commerce backend is connected"
+ },
+ {
+  "from": "/da/checkout",
+  "to": "/da/cart",
+  "permanent": false,
+  "reason": "checkout is inactive until a commerce backend is connected"
+ },
+ {
+  "from": "/en-us/collections/:collection/products/:product",
+  "to": "/en-us/products/:product",
+  "permanent": true,
+  "reason": "collection-scoped product URLs collapse to the canonical product URL"
+ },
+ {
+  "from": "/en-us/collections/vendors",
+  "to": "/en-us/collections/all",
+  "permanent": true,
+  "reason": "vendor filter pages are not reproduced"
+ },
+ {
+  "from": "/en-us/collections/types",
+  "to": "/en-us/collections/all",
+  "permanent": true,
+  "reason": "type filter pages are not reproduced"
+ },
+ {
+  "from": "/en-us/blogs/:blog/tagged/:tag",
+  "to": "/en-us/blogs/:blog",
+  "permanent": true,
+  "reason": "tag archives are merged into the journal"
+ },
+ {
+  "from": "/en-us/account/:path*",
+  "to": "/en-us/account",
+  "permanent": false,
+  "reason": "customer accounts are inactive until a commerce backend is connected"
+ },
+ {
+  "from": "/en-us/checkout",
+  "to": "/en-us/cart",
+  "permanent": false,
+  "reason": "checkout is inactive until a commerce backend is connected"
+ },
+ {
+  "from": "/en-ca/collections/:collection/products/:product",
+  "to": "/en-ca/products/:product",
+  "permanent": true,
+  "reason": "collection-scoped product URLs collapse to the canonical product URL"
+ },
+ {
+  "from": "/en-ca/collections/vendors",
+  "to": "/en-ca/collections/all",
+  "permanent": true,
+  "reason": "vendor filter pages are not reproduced"
+ },
+ {
+  "from": "/en-ca/collections/types",
+  "to": "/en-ca/collections/all",
+  "permanent": true,
+  "reason": "type filter pages are not reproduced"
+ },
+ {
+  "from": "/en-ca/blogs/:blog/tagged/:tag",
+  "to": "/en-ca/blogs/:blog",
+  "permanent": true,
+  "reason": "tag archives are merged into the journal"
+ },
+ {
+  "from": "/en-ca/account/:path*",
+  "to": "/en-ca/account",
+  "permanent": false,
+  "reason": "customer accounts are inactive until a commerce backend is connected"
+ },
+ {
+  "from": "/en-ca/checkout",
+  "to": "/en-ca/cart",
+  "permanent": false,
+  "reason": "checkout is inactive until a commerce backend is connected"
+ },
+ {
+  "from": "/fr-ca/collections/:collection/products/:product",
+  "to": "/fr-ca/products/:product",
+  "permanent": true,
+  "reason": "collection-scoped product URLs collapse to the canonical product URL"
+ },
+ {
+  "from": "/fr-ca/collections/vendors",
+  "to": "/fr-ca/collections/all",
+  "permanent": true,
+  "reason": "vendor filter pages are not reproduced"
+ },
+ {
+  "from": "/fr-ca/collections/types",
+  "to": "/fr-ca/collections/all",
+  "permanent": true,
+  "reason": "type filter pages are not reproduced"
+ },
+ {
+  "from": "/fr-ca/blogs/:blog/tagged/:tag",
+  "to": "/fr-ca/blogs/:blog",
+  "permanent": true,
+  "reason": "tag archives are merged into the journal"
+ },
+ {
+  "from": "/fr-ca/account/:path*",
+  "to": "/fr-ca/account",
+  "permanent": false,
+  "reason": "customer accounts are inactive until a commerce backend is connected"
+ },
+ {
+  "from": "/fr-ca/checkout",
+  "to": "/fr-ca/cart",
+  "permanent": false,
+  "reason": "checkout is inactive until a commerce backend is connected"
+ },
+ {
+  "from": "/fr-ch/collections/:collection/products/:product",
+  "to": "/fr-ch/products/:product",
+  "permanent": true,
+  "reason": "collection-scoped product URLs collapse to the canonical product URL"
+ },
+ {
+  "from": "/fr-ch/collections/vendors",
+  "to": "/fr-ch/collections/all",
+  "permanent": true,
+  "reason": "vendor filter pages are not reproduced"
+ },
+ {
+  "from": "/fr-ch/collections/types",
+  "to": "/fr-ch/collections/all",
+  "permanent": true,
+  "reason": "type filter pages are not reproduced"
+ },
+ {
+  "from": "/fr-ch/blogs/:blog/tagged/:tag",
+  "to": "/fr-ch/blogs/:blog",
+  "permanent": true,
+  "reason": "tag archives are merged into the journal"
+ },
+ {
+  "from": "/fr-ch/account/:path*",
+  "to": "/fr-ch/account",
+  "permanent": false,
+  "reason": "customer accounts are inactive until a commerce backend is connected"
+ },
+ {
+  "from": "/fr-ch/checkout",
+  "to": "/fr-ch/cart",
+  "permanent": false,
+  "reason": "checkout is inactive until a commerce backend is connected"
+ },
+ {
+  "from": "/fr",
+  "to": "/",
+  "permanent": true,
+  "reason": "the default French storefront lives at / (as on the source)"
+ },
+ {
+  "from": "/fr/:path*",
+  "to": "/:path*",
+  "permanent": true,
+  "reason": "the default French storefront lives at / (as on the source)"
+ }
+]
