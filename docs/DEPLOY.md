@@ -1,5 +1,7 @@
 # Putting the shop online (Hostinger dedicated server)
 
+> **On Hostinger Business (web) hosting**, with no server terminal? Follow [HOSTINGER-BUSINESS.md](HOSTINGER-BUSINESS.md) instead.
+
 The shop has two parts. Both run on your dedicated server.
 
 | Part | Folder | Runs on | Public address |

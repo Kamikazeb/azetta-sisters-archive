@@ -8,8 +8,8 @@
     "import": "tsx scripts/import.ts",
     "catalog:refresh": "npm run capture && npm run import",
     "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
+    "build": "node hosting.cjs build",
+    "start": "node hosting.cjs start",
     "typecheck": "tsc --noEmit",
     "verify:routes": "tsx scripts/verify-routes.ts",
     "test:e2e": "tsx scripts/browser-check.ts"

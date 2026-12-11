@@ -22,7 +22,8 @@ export function medusaLocale(lang: string) {
 /** Seeded product images also ship with the storefront (public/media): use the local small copy. */
 export function localImage(url: string | null | undefined, small = true) {
   if (!url) return null;
-  const local = url.match(/\/static(\/media\/.+)$/)?.[1];
+  // Catalog photos (seeded as <site>/media/... or, earlier, <backend>/static/media/...) are served by the website itself.
+  const local = url.match(/^(?:https?:\/\/[^/]+)?(?:\/static)?(\/media\/[^?#]+)/)?.[1];
   if (!local) return url;
   return small ? local.replace(/-1280\.webp$/, "-640.webp") : local;
 }

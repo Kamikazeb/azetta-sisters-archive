@@ -2,7 +2,7 @@
 
 A new storefront for **Tarakna Sisters** — handwoven Berber rugs and Moroccan home decor — built with **Next.js 15 + TypeScript**. The full public catalog and published content from all **13 regional storefronts** of the previous site (www.azettasisters.com, the import source) is carried over by a repeatable importer, and the site gets a new editorial design of its own.
 
-The shop runs on its own **[Medusa](https://medusajs.com) backend** (`backend/`), with **PayPal** checkout, customer accounts, promotions, order emails in 9 languages and an admin dashboard for orders, products, customers and messages. **To put it online, follow [docs/DEPLOY.md](docs/DEPLOY.md).**
+The shop runs on its own **[Medusa](https://medusajs.com) backend** (`backend/`), with **PayPal** checkout, customer accounts, promotions, order emails in 9 languages and an admin dashboard for orders, products, customers and messages. **To put it online, follow [docs/HOSTINGER-BUSINESS.md](docs/HOSTINGER-BUSINESS.md)** (Hostinger Business hosting + Supabase, no terminal) **or [docs/DEPLOY.md](docs/DEPLOY.md)** (your own server).
 
 | | |
 |---|---|
@@ -214,6 +214,8 @@ src/
 backend/               Medusa shop backend + admin (see backend/README.md)
 deploy/                server deploy script, PM2 and nginx config (see docs/DEPLOY.md)
 docs/DEPLOY.md         putting the shop online on the dedicated server
+docs/HOSTINGER-BUSINESS.md  putting it online with Hostinger Business hosting + Supabase
+hosting.cjs            build/start for Hostinger Node.js apps (APP=backend runs the backend)
 docs/brand/            logo files guide and the original logo images
 data/catalog/          imported catalog (committed)
 public/media/          imported photography (committed)

@@ -116,7 +116,10 @@ const mediaIndex = cache(() => {
 
 export function toMedia(url: string | null | undefined, alt: string | null): Media | null {
   if (!url) return null;
-  const local = url.match(/\/static(\/media\/.+)$/)?.[1];
+  // Catalog photos are the website's own files (public/media): the backend links to them
+  // as <site>/media/… (or <backend>/static/media/… in older installs). Serve them locally.
+  const path = url.match(/^(?:https?:\/\/[^/]+)?(?:\/static)?(\/media\/[^?#]+)/)?.[1];
+  const local = path && (mediaIndex().has(path) || /\/static\/media\//.test(url)) ? path : undefined;
   if (local) {
     const known = mediaIndex().get(local);
     return {

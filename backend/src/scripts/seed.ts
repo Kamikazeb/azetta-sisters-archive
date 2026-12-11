@@ -27,6 +27,7 @@ import {
   createTaxRegionsWorkflow,
   linkSalesChannelsToApiKeyWorkflow,
   linkSalesChannelsToStockLocationWorkflow,
+  updateRegionsWorkflow,
   updateStoresWorkflow,
 } from "@medusajs/medusa/core-flows"
 
@@ -120,8 +121,9 @@ export default async function seed({ container, args }: ExecArgs) {
   const stockLocationService = container.resolve(Modules.STOCK_LOCATION)
 
   const catalogDir = path.resolve(process.env.CATALOG_DIR || "../data/catalog")
-  const publicDir = path.resolve(process.env.MEDIA_DIR || "../public")
-  const backendUrl = (process.env.MEDUSA_BACKEND_URL || "http://localhost:9000").replace(/\/$/, "")
+  // Catalog photos stay on the website (public/media); products point at them there, so the
+  // backend stores no copies and nothing is lost when the backend's folder is rebuilt.
+  const mediaBase = (process.env.SEED_MEDIA_BASE_URL || process.env.STOREFRONT_URL || "http://localhost:3000").replace(/\/$/, "")
   const limit = Number(process.env.SEED_LIMIT || args?.find((a) => /^limit=/.test(a))?.split("=")[1] || 0)
 
   const index = JSON.parse(fs.readFileSync(path.join(catalogDir, "index.json"), "utf8")) as { storefronts: Storefront[] }
@@ -131,16 +133,7 @@ export default async function seed({ container, args }: ExecArgs) {
   }
   const base = catalogs.fr
 
-  // ---------- media: copy the importer's web-ready images into Medusa's file storage ----------
-  const staticMedia = path.resolve("static/media")
-  if (fs.existsSync(path.join(publicDir, "media"))) {
-    fs.mkdirSync(staticMedia, { recursive: true })
-    fs.cpSync(path.join(publicDir, "media"), staticMedia, { recursive: true, force: false, errorOnExist: false })
-    logger.info(`Images copied to ${staticMedia}`)
-  } else {
-    logger.warn(`No images found in ${publicDir}/media — run the storefront importer first`)
-  }
-  const mediaUrl = (src: string | null) => (src ? `${backendUrl}/static${src.replace(/^\/media/, "/media")}` : null)
+  const mediaUrl = (src: string | null) => (src ? `${mediaBase}${src}` : null)
 
   // ---------- store, sales channel, publishable key ----------
   let [channel] = await salesChannelService.listSalesChannels({ name: "Tarakna Sisters website" })
@@ -192,6 +185,16 @@ export default async function seed({ container, args }: ExecArgs) {
     const [existing] = await regionService.listRegions({ currency_code: r.currency_code })
     if (existing) {
       regions[r.currency_code] = existing.id
+      // Payment keys added after the first run: attach the new providers to existing regions.
+      const { data: [withProviders] } = await query.graph({ entity: "region", fields: ["payment_providers.id"], filters: { id: existing.id } })
+      const current = ((withProviders as { payment_providers?: { id: string }[] } | undefined)?.payment_providers ?? []).map((p) => p.id)
+      const missing = paymentProviders.filter((id) => !current.includes(id))
+      if (missing.length) {
+        await updateRegionsWorkflow(container).run({
+          input: { selector: { id: existing.id }, update: { payment_providers: [...current, ...missing] } },
+        })
+        logger.info(`Region ${r.name}: payment providers ${missing.join(", ")} added`)
+      }
       continue
     }
     const { result } = await createRegionsWorkflow(container).run({
