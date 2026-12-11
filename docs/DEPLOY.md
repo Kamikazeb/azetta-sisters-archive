@@ -9,7 +9,7 @@ The shop has two parts. Both run on your dedicated server.
 
 They rely on PostgreSQL (the database), Redis (background jobs), nginx (HTTPS, in front of both) and PM2 (keeps both running and restarts them after a reboot).
 
-Plan about one hour for the first install. Updates afterwards are a single command (see [Updating](#updating)).
+**The fast way:** do the preparation in [step 0](#0-before-you-start), then run the installer described in [Quick install](#quick-install). It does steps 1–7 for you in about 20–30 minutes. Steps 1–7 below describe the same work by hand, for reference. Updates afterwards are a single command (see [Updating](#updating)).
 
 ---
 
@@ -24,10 +24,57 @@ Plan about one hour for the first install. Updates afterwards are a single comma
   | A | `www` | server IP (delete any existing `www` CNAME) |
   | A | `api` | server IP |
 
+- **GitHub access token** (the code is in a private repository): on GitHub → *Settings → Developer settings → Personal access tokens → Fine-grained tokens* → *Generate new token*. Repository access: only `azetta-sisters-archive`. Permissions: *Contents: Read-only*. Copy the token (it starts with `github_pat_`).
 - **PayPal:** a PayPal **Business** account. On https://developer.paypal.com → *Apps & Credentials*, create an app. Start in **Sandbox** (test money). Switch to **Live** when the tests pass (step 9).
 - **Email:** the password of the mailbox `info@taraknasisters.com` (hPanel → *Emails*). The shop uses it to send order confirmations.
 
-> **Already deploying the website from GitHub with Hostinger's automatic deploy?** Once the domain points at the dedicated server, turn that deploy off in hPanel. Otherwise the two copies compete for the same domain. Pushing to `main` then no longer updates the site by itself: run `deploy/deploy.sh` instead (or see the optional auto-update at the end).
+> **Already deploying the website from GitHub with Hostinger's automatic deploy?** Once the domain points at the dedicated server, turn that deploy off in hPanel. Otherwise the two copies compete for the same domain. Pushing to `main` then no longer updates the site by itself: run the update command in [Updating](#updating) instead.
+
+## Quick install
+
+**1. Open a terminal on the server.** In hPanel, open your server and use its browser terminal if it offers one. Otherwise, from your own computer:
+
+- Windows: open *PowerShell*. Mac: open *Terminal*.
+- Type `ssh root@SERVER_IP` (with your server's IP address), answer `yes` the first time, then enter the root password from hPanel. Nothing shows while you type a password; that is normal.
+
+**2. Paste these lines** (right-click to paste in PowerShell), then press Enter:
+
+```bash
+apt-get update && apt-get install -y git
+git config --global credential.helper store
+git clone https://github.com/Kamikazeb/azetta-sisters-archive.git /var/www/tarakna
+```
+
+When git asks: *Username* is your GitHub username, *Password* is the token from step 0 (it is remembered for future updates).
+
+**3. Start the installer:**
+
+```bash
+bash /var/www/tarakna/deploy/install.sh
+```
+
+It asks:
+
+| Question | Answer |
+|---|---|
+| Website domain | Press Enter (`taraknasisters.com`) |
+| Email for HTTPS certificate notices | Press Enter, or type another email |
+| Admin login email and password | What you will use to sign in to the admin. Choose a strong password |
+| PayPal Client ID and Secret | From your PayPal app (Sandbox first). Press Enter to skip for now |
+| sandbox or live | `sandbox` while testing |
+| Mailbox password | The password of info@taraknasisters.com. Press Enter to skip for now |
+
+Then it works on its own for about 20–30 minutes: system software, database, the 270 products in 9 languages, the admin login, building the website and backend, and HTTPS. At the end it shows the addresses, and what is still missing, if anything.
+
+**4. Sign in** at **https://api.taraknasisters.com/app** with the admin email and password you chose. Then go through [step 8](#8-settings-to-check-in-the-admin-before-going-live) (shipping prices, VAT) and [step 9](#9-paypal-test-then-go-live) (test a payment, then switch PayPal to live).
+
+**Skipped something, or the DNS was not ready yet?** Run `bash /var/www/tarakna/deploy/install.sh` again. It keeps everything already done, asks only for what is still missing (PayPal keys, mailbox password), and turns on HTTPS once the DNS points to the server.
+
+**Switching PayPal to live later:** edit `/var/www/tarakna/backend/.env` (`PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET`, `PAYPAL_ENVIRONMENT=live`) and `/var/www/tarakna/.env.local` (`NEXT_PUBLIC_PAYPAL_CLIENT_ID`) with `nano`, then run the update command below.
+
+---
+
+The steps below do the same as the installer, by hand.
 
 ## 1. Install the system software
 
@@ -182,7 +229,7 @@ Copy the **Webhook ID** into `PAYPAL_WEBHOOK_ID` in `backend/.env`.
 
 1. In `backend/.env`, set the live `PAYPAL_CLIENT_ID` and `PAYPAL_CLIENT_SECRET`, `PAYPAL_ENVIRONMENT=live`, and the live webhook's `PAYPAL_WEBHOOK_ID`.
 2. In `.env.local`, set the live `NEXT_PUBLIC_PAYPAL_CLIENT_ID`.
-3. Run `bash deploy/deploy.sh`.
+3. Run the update command from [Updating](#updating).
 
 **Capture vs. authorize.** By default the money is taken when the customer places the order. To take it only when you ship (useful for made-to-order pieces), set `PAYPAL_AUTO_CAPTURE=false` in the backend and `NEXT_PUBLIC_PAYPAL_INTENT=authorize` in the website. You then capture each payment from the order page in the admin. PayPal authorizations expire after 29 days.
 
@@ -191,8 +238,8 @@ Copy the **Webhook ID** into `PAYPAL_WEBHOOK_ID` in `backend/.env`.
 After pushing changes to `main`:
 
 ```bash
-ssh tarakna@SERVER_IP
-bash /var/www/tarakna/deploy/deploy.sh
+ssh root@SERVER_IP
+sudo -u tarakna bash /var/www/tarakna/deploy/deploy.sh
 ```
 
 The site keeps running while it builds, then switches over (a few seconds of restart).

@@ -6,10 +6,12 @@ set -euo pipefail
 ROOT="${TARAKNA_ROOT:-/var/www/tarakna}"
 cd "$ROOT"
 
-echo "▸ Fetching main"
-git fetch origin main
-git checkout main
-git reset --hard origin/main
+if [ -z "${SKIP_PULL:-}" ]; then
+  echo "▸ Fetching main"
+  git fetch origin main
+  git checkout main
+  git reset --hard origin/main
+fi
 
 echo "▸ Backend: install, build, migrate"
 cd "$ROOT/backend"

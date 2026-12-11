@@ -20,7 +20,9 @@ module.exports = {
       name: "tarakna-storefront",
       cwd: ROOT,
       script: "node_modules/.bin/next",
-      args: "start -p 3000 -H 127.0.0.1",
+      // "localhost", not 127.0.0.1: Next.js builds internal rewrite URLs with "localhost",
+      // and a host mismatch turns the / → /fr rewrite into a proxied request that redirects back to /.
+      args: "start -p 3000 -H localhost",
       env: { NODE_ENV: "production" },
       max_memory_restart: "1500M",
       time: true,
