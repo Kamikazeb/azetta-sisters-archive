@@ -1,6 +1,6 @@
 # Browser checks
 
-Server: http://127.0.0.1 · 2026-12-11T15:44:06.045Z · Chromium (desktop 1440×900, iPhone 13 emulation)
+Server: http://localhost:3000 · 2026-12-09T20:48:34.808Z · Chromium (desktop 1440×900, iPhone 13 emulation)
 
 | check | result | detail |
 |---|---|---|
@@ -18,10 +18,10 @@ Server: http://127.0.0.1 · 2026-12-11T15:44:06.045Z · Chromium (desktop 1440×
 | desktop: pagination (source ?page=2 URL) shows the next 24 | pass | pages: 11 |
 | desktop: product gallery navigates | pass | 1 / 2 → 2 / 2 |
 | desktop: variant selection updates price and dimensions | pass | €200 → €900 |
-| desktop: add to bag fills the cart and links to checkout | **fail** | TimeoutError: locator.waitFor: Timeout 30000ms exceeded. |
+| desktop: add to bag fills the cart and links to checkout | pass |  |
 | desktop: search finds products and journal | pass | zouak: 2, medina: 28 |
 | desktop: contact form is rendered and active | pass |  |
-| desktop: no console errors | **fail** | Error: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED |
+| desktop: no console errors | pass |  |
 | mobile: home renders without overflow | pass | Tapis berbères en laine |
 | mobile: collection renders without overflow | pass | Tous nos tapis |
 | mobile: product renders without overflow | pass | Medina Vibes 10 |
@@ -34,7 +34,7 @@ Server: http://127.0.0.1 · 2026-12-11T15:44:06.045Z · Chromium (desktop 1440×
 | mobile: filter drawer applies a filter | pass | 249 pieces → 221 pieces |
 | mobile: product gallery navigates | pass | 1 / 2 → 2 / 2 |
 | mobile: variant selection updates price and dimensions | pass | €200 → €900 |
-| mobile: add to bag fills the cart and links to checkout | **fail** | TimeoutError: locator.waitFor: Timeout 30000ms exceeded. |
+| mobile: add to bag fills the cart and links to checkout | pass |  |
 | mobile: search finds products and journal | pass | zouak: 2, medina: 28 |
 | mobile: contact form is rendered and active | pass |  |
-| mobile: no console errors | **fail** | Error: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED |
+| mobile: no console errors | pass |  |
