@@ -10,8 +10,8 @@
 export const BRAND = {
   name: "Tarakna Sisters",
   word: "Tarakna",
-  email: "info@taraknasisters.com",
-  domain: "www.taraknasisters.com",
+  email: "info@taraknasisters.fr",
+  domain: "www.taraknasisters.fr",
   /** Owner and publication director, named in the legal notices and terms. */
   owner: "Ouafaa Sehbani",
   /** Custom-order (sur-mesure) contact line. */

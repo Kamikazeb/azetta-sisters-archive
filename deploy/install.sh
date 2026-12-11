@@ -75,7 +75,7 @@ FIRST_RUN=1; [ -f "$BENV" ] && FIRST_RUN=0
 # ---------------------------------------------------------------- questions
 bold "A few questions"
 CUR_DOMAIN="$(env_get "$BENV" STOREFRONT_URL | sed -E 's#https?://(www\.)?##')"
-ask DOMAIN "Website domain (without www)" "${CUR_DOMAIN:-taraknasisters.com}"
+ask DOMAIN "Website domain (without www)" "${CUR_DOMAIN:-taraknasisters.fr}"
 DOMAIN="${DOMAIN#www.}"
 ask CERT_EMAIL "Email for HTTPS certificate notices" "info@$DOMAIN"
 if [ "$FIRST_RUN" = 1 ] || [ -n "${ADMIN_PASSWORD:-}" ]; then
@@ -214,7 +214,7 @@ fi
 
 # ---------------------------------------------------------------- nginx + https
 bold "Web server"
-sed "s/taraknasisters\.com/$DOMAIN/g" "$ROOT/deploy/nginx.conf" >/etc/nginx/sites-available/tarakna
+sed "s/taraknasisters\.fr/$DOMAIN/g" "$ROOT/deploy/nginx.conf" >/etc/nginx/sites-available/tarakna
 ln -sfn ../sites-available/tarakna /etc/nginx/sites-enabled/tarakna
 rm -f /etc/nginx/sites-enabled/default
 nginx -t >/dev/null 2>&1 || { nginx -t; die "nginx configuration error"; }
