@@ -135,6 +135,22 @@ function backendStart() {
     empty.isTTY = false;
     Object.defineProperty(process, "stdin", { configurable: true, enumerable: true, get: () => empty });
   }
+  // Diagnostics: the host stops processes silently (memory, idle), so say what is happening.
+  const mb = () => `${Math.round(process.memoryUsage().rss / 1048576)} MB`;
+  const started = Date.now();
+  const tick = setInterval(() => log(`starting… ${Math.round((Date.now() - started) / 1000)}s, memory ${mb()}`), 2000);
+  process.on("exit", (code) => log(`exit ${code}, memory ${mb()}`));
+  for (const sig of ["SIGTERM", "SIGINT", "SIGHUP", "SIGUSR1", "SIGUSR2"]) {
+    process.on(sig, () => {
+      log(`received ${sig}, memory ${mb()}`);
+      process.exit(0);
+    });
+  }
+  process.on("uncaughtException", (e) => {
+    log("uncaught", e && e.stack ? e.stack : e);
+    process.exit(1);
+  });
+  process.on("unhandledRejection", (e) => log("unhandled rejection", e && e.stack ? e.stack : e));
   const env = backendEnv();
   Object.assign(process.env, env);
   if (!exists(path.join(SERVER, "medusa-config.js"))) {
@@ -187,7 +203,10 @@ function backendStart() {
   process.chdir(SERVER);
   const start = require(path.join(MODULES, "@medusajs", "medusa", "dist", "commands", "start.js")).default;
   log("starting the server");
-  return start({ port: Number(process.env.PORT) || 9000, directory: SERVER }).then(() => log("server ready"));
+  return start({ port: Number(process.env.PORT) || 9000, directory: SERVER }).then(() => {
+    clearInterval(tick);
+    log(`server ready in ${Math.round((Date.now() - started) / 1000)}s, memory ${mb()}`);
+  });
 }
 
 // ---------------------------------------------------------------- main
