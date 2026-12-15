@@ -43,7 +43,7 @@ const NPM = exists(path.join(path.dirname(process.execPath), "npm")) ? path.join
 
 function run(cmd, args, cwd, extraEnv = {}, { fatal = true, timeoutMs } = {}) {
   log(`$ ${[path.basename(cmd), ...args].join(" ")}  (in ${path.relative(ROOT, cwd) || "."})`);
-  const r = spawnSync(cmd, args, { cwd, stdio: "inherit", env: { ...process.env, ...extraEnv }, timeout: timeoutMs });
+  const r = spawnSync(cmd, args, { cwd, stdio: ["ignore", "inherit", "inherit"], env: { ...process.env, ...extraEnv }, timeout: timeoutMs });
   if (r.status !== 0) {
     log(`failed (${r.status ?? r.signal ?? r.error?.code})`);
     if (fatal) process.exit(r.status || 1);
@@ -124,6 +124,17 @@ function backendBuild() {
 }
 
 function backendStart() {
+  // Under LiteSpeed, opening process.stdin fails (EEXIST), and Node opens it whenever an ES module
+  // imports "process". The server reads no input: give it an empty stream.
+  try {
+    process.stdin; // eslint-disable-line no-unused-expressions
+  } catch {
+    const { Readable } = require("node:stream");
+    const empty = new Readable({ read() {} });
+    empty.setRawMode = () => empty;
+    empty.isTTY = false;
+    Object.defineProperty(process, "stdin", { configurable: true, enumerable: true, get: () => empty });
+  }
   const env = backendEnv();
   Object.assign(process.env, env);
   if (!exists(path.join(SERVER, "medusa-config.js"))) {
@@ -142,7 +153,7 @@ function backendStart() {
   }
   if (process.env.AUTO_SETUP !== "false" && !exists(path.join(SERVER, ".setup-done"))) {
     log("catalog not complete yet: loading it in the background");
-    const child = spawn(process.execPath, [__filename, "setup"], { cwd: ROOT, stdio: "inherit", env: process.env });
+    const child = spawn(process.execPath, [__filename, "setup"], { cwd: ROOT, stdio: ["ignore", "inherit", "inherit"], env: process.env });
     child.unref();
   }
   // The server, in this process. LiteSpeed needs listen() within seconds, and Medusa only listens
