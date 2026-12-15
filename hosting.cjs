@@ -123,6 +123,40 @@ function backendBuild() {
   if (!setup(false)) log("catalog setup did not finish; it continues when the server starts");
 }
 
+/**
+ * Medusa loads the admin with import() of a CommonJS package. Under Hostinger's LiteSpeed runner
+ * that import comes back without its named exports ("serve is not a function"). Same loader,
+ * production branch, with require().
+ */
+function patchAdminLoader() {
+  const medusaDist = path.join(MODULES, "@medusajs", "medusa", "dist");
+  const loader = require(path.join(medusaDist, "loaders", "admin.js"));
+  const { ADMIN_RELATIVE_OUTPUT_DIR } = require(path.join(medusaDist, "utils"));
+  const original = loader.default;
+  loader.default = async function adminLoader(args) {
+    if (process.env.NODE_ENV === "development") return original(args);
+    const { app, configModule, rootDirectory, plugins } = args;
+    const sources = [];
+    const pluginAdminPaths = [];
+    for (const plugin of plugins) {
+      if (!plugin.admin) continue;
+      if (plugin.admin.type === "local") sources.push(plugin.admin.resolve);
+      else pluginAdminPaths.push(plugin.admin.resolve);
+    }
+    const options = {
+      disable: false,
+      sources,
+      plugins: pluginAdminPaths,
+      ...configModule.admin,
+      outDir: path.join(rootDirectory, ADMIN_RELATIVE_OUTPUT_DIR),
+    };
+    if (options.disable) return app;
+    const { serve } = require(require.resolve("@medusajs/admin-bundler", { paths: [medusaDist] }));
+    app.use(options.path, await serve(options));
+    return app;
+  };
+}
+
 function backendStart() {
   // Under LiteSpeed, opening process.stdin fails (EEXIST), and Node opens it whenever an ES module
   // imports "process". The server reads no input: give it an empty stream.
@@ -201,6 +235,7 @@ function backendStart() {
     return this;
   };
   process.chdir(SERVER);
+  patchAdminLoader();
   const start = require(path.join(MODULES, "@medusajs", "medusa", "dist", "commands", "start.js")).default;
   log("starting the server");
   return start({ port: Number(process.env.PORT) || 9000, directory: SERVER }).then(() => {
