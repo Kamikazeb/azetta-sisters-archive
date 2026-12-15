@@ -65,10 +65,10 @@ The backend needs three long random codes: `JWT_SECRET`, `COOKIE_SECRET` and `RE
 2. Go to **Websites → Add website → Node.js app** (or **Node.js → Create application**), and choose **Import from GitHub**.
    - Repository: the shop's repository. Branch: `main`.
    - Domain: `api.taraknasisters.fr`.
-   - Framework / preset: **Other** (or Express), not Next.js.
+   - Framework / preset: **Express** (or Other), not Next.js.
    - Node.js version: **22** (20 also works).
    - Build command: `npm run build`
-   - Start command: `npm start`. If hPanel asks for an **entry file** instead, enter `hosting.cjs`.
+   - Entry file: `hosting.cjs` (if hPanel asks for a start command instead: `npm start`).
    - Output directory, if asked: leave empty or `backend/.medusa/server`.
 3. Under **Environment variables**, add these (name on the left, value on the right):
 

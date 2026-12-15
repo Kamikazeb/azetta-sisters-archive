@@ -1,65 +1,55 @@
 #!/usr/bin/env node
 /**
  * Build and start for hosts that run one Node.js app per repository checkout,
- * such as Hostinger's Node.js web apps:
+ * such as Hostinger's Node.js web apps (LiteSpeed / Passenger):
  *
  *   build command:  npm run build
- *   start command:  npm start          (or entry file: hosting.cjs)
+ *   entry file:     hosting.cjs        (or start command: npm start)
  *
  * One repository, two apps, chosen with the APP environment variable:
  *   (not set)     the website (Next.js)
  *   APP=backend   the shop backend and admin (Medusa, in backend/)
  *
- * The backend sets itself up on start: database tables, catalog (first deploy),
- * admin login (ADMIN_EMAIL / ADMIN_PASSWORD). No terminal needed.
+ * Backend: the build also updates the database, loads the catalog (skips what
+ * exists) and creates the admin login (ADMIN_EMAIL / ADMIN_PASSWORD). The
+ * server then runs inside this process, because LiteSpeed only connects the
+ * server that its startup file opens itself. No terminal needed.
  */
 const { spawn, spawnSync } = require("node:child_process");
 const fs = require("node:fs");
 const path = require("node:path");
-const http = require("node:http");
 
 const ROOT = __dirname;
 const BACKEND = path.join(ROOT, "backend");
 const SERVER = path.join(BACKEND, ".medusa", "server");
+// The host publishes builds without folders named node_modules below the root,
+// so the backend's packages are kept under this name and linked at start.
+const MODULES = path.join(BACKEND, "_modules");
 const APP = (process.env.APP || "website").toLowerCase();
 const command = process.argv[2] || "start";
 
 const log = (...a) => console.log(`[hosting:${APP}]`, ...a);
-const bin = (dir, name) => path.join(dir, "node_modules", ".bin", process.platform === "win32" ? `${name}.cmd` : name);
-
-function run(cmd, args, cwd, extraEnv = {}) {
-  log(`$ ${[cmd, ...args].join(" ")}  (in ${path.relative(ROOT, cwd) || "."})`);
-  const r = spawnSync(cmd, args, { cwd, stdio: "inherit", env: { ...process.env, ...extraEnv } });
-  if (r.status !== 0) {
-    log(`failed (${r.status ?? r.signal})`);
-    process.exit(r.status || 1);
+const exists = (p) => {
+  try {
+    fs.lstatSync(p);
+    return true;
+  } catch {
+    return false;
   }
-}
+};
+const bin = (dir, name) => path.join(dir, "node_modules", ".bin", process.platform === "win32" ? `${name}.cmd` : name);
+// npm next to the running node (hosting panels often start node without npm on PATH)
+const NPM = exists(path.join(path.dirname(process.execPath), "npm")) ? path.join(path.dirname(process.execPath), "npm") : "npm";
 
-/** Start a long-running process, pass signals through, exit with it. */
-function serve(cmd, args, cwd, extraEnv = {}) {
-  log(`$ ${[cmd, ...args].join(" ")}  (in ${path.relative(ROOT, cwd) || "."})`);
-  const child = spawn(cmd, args, { cwd, stdio: "inherit", env: { ...process.env, ...extraEnv } });
-  for (const sig of ["SIGTERM", "SIGINT", "SIGHUP"]) process.on(sig, () => child.kill(sig));
-  child.on("exit", (code, signal) => process.exit(code ?? (signal ? 1 : 0)));
-  return child;
-}
-
-function waitForHealth(port, timeoutMs) {
-  const until = Date.now() + timeoutMs;
-  return new Promise((resolve) => {
-    const tick = () => {
-      const req = http.get({ host: "127.0.0.1", port, path: "/health", timeout: 3000 }, (res) => {
-        res.resume();
-        if (res.statusCode === 200) return resolve(true);
-        retry();
-      });
-      req.on("error", retry);
-      req.on("timeout", () => req.destroy());
-    };
-    const retry = () => (Date.now() > until ? resolve(false) : setTimeout(tick, 2000));
-    tick();
-  });
+function run(cmd, args, cwd, extraEnv = {}, { fatal = true, timeoutMs } = {}) {
+  log(`$ ${[path.basename(cmd), ...args].join(" ")}  (in ${path.relative(ROOT, cwd) || "."})`);
+  const r = spawnSync(cmd, args, { cwd, stdio: "inherit", env: { ...process.env, ...extraEnv }, timeout: timeoutMs });
+  if (r.status !== 0) {
+    log(`failed (${r.status ?? r.signal ?? r.error?.code})`);
+    if (fatal) process.exit(r.status || 1);
+    return false;
+  }
+  return true;
 }
 
 // ---------------------------------------------------------------- website
@@ -67,62 +57,105 @@ function websiteBuild() {
   run(bin(ROOT, "next"), ["build"], ROOT);
 }
 function websiteStart() {
-  serve(bin(ROOT, "next"), ["start", "-p", process.env.PORT || "3000"], ROOT);
+  const child = spawn(bin(ROOT, "next"), ["start", "-p", process.env.PORT || "3000"], { cwd: ROOT, stdio: "inherit" });
+  for (const sig of ["SIGTERM", "SIGINT", "SIGHUP"]) process.on(sig, () => child.kill(sig));
+  child.on("exit", (code) => process.exit(code ?? 1));
 }
 
 // ---------------------------------------------------------------- backend
-function backendBuild() {
-  // The host installs the root (website) dependencies; the backend has its own.
-  run("npm", ["ci", "--include=dev", "--no-audit", "--no-fund", "--loglevel=error"], BACKEND);
-  run(bin(BACKEND, "medusa"), ["build"], BACKEND);
-  // The build folder runs with the backend's installed packages.
-  const nm = path.join(SERVER, "node_modules");
-  if (!fs.existsSync(nm)) fs.symlinkSync(path.join(BACKEND, "node_modules"), nm, "dir");
-  log("backend built");
+const backendEnv = () => ({
+  NODE_ENV: process.env.NODE_ENV || "production",
+  CATALOG_DIR: process.env.CATALOG_DIR || path.join(ROOT, "data", "catalog"),
+  MEDUSA_DISABLE_TELEMETRY: process.env.MEDUSA_DISABLE_TELEMETRY || "true",
+});
+
+/** backend/node_modules and .medusa/server/node_modules → backend/_modules */
+function linkModules() {
+  for (const [link, target] of [
+    [path.join(BACKEND, "node_modules"), "_modules"],
+    [path.join(SERVER, "node_modules"), path.join("..", "..", "_modules")],
+  ]) {
+    if (!exists(path.dirname(link))) continue;
+    try {
+      const st = fs.lstatSync(link);
+      if (st.isSymbolicLink() || !st.isDirectory()) fs.rmSync(link, { force: true });
+      else continue; // a real folder: leave it
+    } catch {}
+    fs.symlinkSync(target, link, "dir");
+  }
 }
 
-async function backendStart() {
-  if (!fs.existsSync(path.join(SERVER, "medusa-config.js"))) {
-    log("no backend build found, building first");
-    backendBuild();
-  }
-  const medusa = bin(BACKEND, "medusa");
-  const env = {
-    NODE_ENV: process.env.NODE_ENV || "production",
-    CATALOG_DIR: process.env.CATALOG_DIR || path.join(ROOT, "data", "catalog"),
-    MEDUSA_DISABLE_TELEMETRY: process.env.MEDUSA_DISABLE_TELEMETRY || "true",
-  };
-  // Database tables (quick when already up to date).
-  run(medusa, ["db:migrate"], SERVER, env);
+const medusaBin = () => path.join(MODULES, ".bin", "medusa");
 
-  const port = Number(process.env.PORT || 9000);
-  serve(medusa, ["start"], SERVER, { ...env, PORT: String(port) });
-
-  if (process.env.AUTO_SETUP === "false") return;
-  // First start after a deploy: load the catalog (skips what exists) and create the admin login,
-  // in the background once the server answers, so the site is reachable meanwhile.
-  const marker = path.join(SERVER, ".setup-done");
-  if (fs.existsSync(marker)) return;
-  if (!(await waitForHealth(port, 10 * 60 * 1000))) return log("server not healthy; skipping setup");
-  log("setting up: catalog and admin login (first start after a deploy; can take several minutes)");
-  const seed = spawnSync(medusa, ["exec", "./src/scripts/seed.js"], { cwd: SERVER, stdio: "inherit", env: { ...process.env, ...env } });
-  if (seed.status !== 0) return log("catalog setup failed; it runs again on the next start");
+/** Load the catalog and create the admin login. Returns true when the catalog is complete. */
+function setup(fatal) {
+  const env = backendEnv();
+  const ok = run(medusaBin(), ["exec", "./src/scripts/seed.js"], SERVER, env, { fatal, timeoutMs: 25 * 60 * 1000 });
   if (process.env.ADMIN_EMAIL && process.env.ADMIN_PASSWORD) {
-    const user = spawnSync(medusa, ["user", "-e", process.env.ADMIN_EMAIL, "-p", process.env.ADMIN_PASSWORD], {
+    const r = spawnSync(medusaBin(), ["user", "-e", process.env.ADMIN_EMAIL, "-p", process.env.ADMIN_PASSWORD], {
       cwd: SERVER,
       stdio: "pipe",
       env: { ...process.env, ...env },
     });
-    log(user.status === 0 ? `admin login created: ${process.env.ADMIN_EMAIL}` : `admin login ${process.env.ADMIN_EMAIL} already exists or could not be created`);
+    log(r.status === 0 ? `admin login created: ${process.env.ADMIN_EMAIL}` : `admin login ${process.env.ADMIN_EMAIL} already exists or could not be created`);
   }
-  fs.writeFileSync(marker, new Date().toISOString());
-  log("setup done");
+  if (ok) fs.writeFileSync(path.join(SERVER, ".setup-done"), new Date().toISOString());
+  return ok;
+}
+
+function backendBuild() {
+  // The host installs the root (website) dependencies; the backend has its own.
+  if (exists(MODULES) && !fs.lstatSync(MODULES).isSymbolicLink()) fs.rmSync(MODULES, { recursive: true, force: true });
+  const nm = path.join(BACKEND, "node_modules");
+  if (exists(nm) && fs.lstatSync(nm).isSymbolicLink()) fs.rmSync(nm, { force: true });
+  run(NPM, ["ci", "--include=dev", "--no-audit", "--no-fund", "--loglevel=error"], BACKEND);
+  run(bin(BACKEND, "medusa"), ["build"], BACKEND);
+  fs.renameSync(nm, MODULES);
+  linkModules();
+  log("backend built");
+
+  if (!process.env.DATABASE_URL) return log("DATABASE_URL not set: database setup runs at start");
+  // Database tables now, so the server starts quickly. A failure stops the deploy and the current version stays live.
+  run(medusaBin(), ["db:migrate"], SERVER, backendEnv());
+  fs.writeFileSync(path.join(SERVER, ".migrated"), new Date().toISOString());
+  if (process.env.AUTO_SETUP === "false") return;
+  log("loading the catalog and admin login (skips what exists)");
+  if (!setup(false)) log("catalog setup did not finish; it continues when the server starts");
+}
+
+function backendStart() {
+  const env = backendEnv();
+  Object.assign(process.env, env);
+  if (!exists(path.join(SERVER, "medusa-config.js"))) {
+    log("no backend build found: run the build first (APP=backend npm run build)");
+    process.exit(1);
+  }
+  if (!exists(medusaBin())) {
+    log("backend packages missing: installing (first start only, a few minutes)");
+    run(NPM, ["ci", "--omit=dev", "--no-audit", "--no-fund", "--loglevel=error"], BACKEND);
+    if (!exists(MODULES)) fs.renameSync(path.join(BACKEND, "node_modules"), MODULES);
+  }
+  linkModules();
+  if (!exists(path.join(SERVER, ".migrated"))) {
+    run(medusaBin(), ["db:migrate"], SERVER, env);
+    fs.writeFileSync(path.join(SERVER, ".migrated"), new Date().toISOString());
+  }
+  if (process.env.AUTO_SETUP !== "false" && !exists(path.join(SERVER, ".setup-done"))) {
+    log("catalog not complete yet: loading it in the background");
+    const child = spawn(process.execPath, [__filename, "setup"], { cwd: ROOT, stdio: "inherit", env: process.env });
+    child.unref();
+  }
+  // The server, in this process.
+  process.chdir(SERVER);
+  const start = require(path.join(MODULES, "@medusajs", "medusa", "dist", "commands", "start.js")).default;
+  log("starting the server");
+  return start({ port: Number(process.env.PORT) || 9000, directory: SERVER });
 }
 
 // ---------------------------------------------------------------- main
 const actions = {
   website: { build: websiteBuild, start: websiteStart },
-  backend: { build: backendBuild, start: backendStart },
+  backend: { build: backendBuild, start: backendStart, setup: () => setup(false) },
 };
 const action = actions[APP]?.[command];
 if (!action) {
