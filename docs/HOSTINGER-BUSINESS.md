@@ -26,6 +26,15 @@ Both Hostinger apps use the same repository and the same branch (`main`). One se
    `postgresql://postgres.abcdefghijkl:[YOUR-PASSWORD]@aws-0-eu-west-3.pooler.supabase.com:5432/postgres`
 4. Replace `[YOUR-PASSWORD]` (brackets included) with the password from step 1. This complete address is your **`DATABASE_URL`**.
 
+5. **Keep the shop's data private.** Supabase normally publishes the tables of the `public` schema through its web API. The shop's tables (customers, orders) must not be reachable that way. Open **SQL Editor**, paste this and click **Run** (once, before the backend's first start):
+
+   ```sql
+   alter default privileges for role postgres in schema public revoke all on tables from anon, authenticated;
+   alter default privileges for role postgres in schema public revoke all on sequences from anon, authenticated;
+   alter default privileges for role postgres in schema public revoke all on functions from anon, authenticated;
+   revoke all on all tables in schema public from anon, authenticated;
+   ```
+
 ## 2. Supabase: storage for admin photos (about 5 minutes)
 
 Product photos from the current catalogue are already part of the website. This step is for **new** photos you upload in the admin later.
