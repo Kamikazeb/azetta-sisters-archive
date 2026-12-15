@@ -145,11 +145,38 @@ function backendStart() {
     const child = spawn(process.execPath, [__filename, "setup"], { cwd: ROOT, stdio: "inherit", env: process.env });
     child.unref();
   }
-  // The server, in this process.
+  // The server, in this process. LiteSpeed needs listen() within seconds, and Medusa only listens
+  // once it has connected to the database: open the port now, hand requests over when Medusa is ready.
+  const http = require("node:http");
+  let medusa = null;
+  const waiting = [];
+  const front = http.createServer((req, res) => {
+    if (medusa) return medusa.emit("request", req, res);
+    const timer = setTimeout(() => {
+      const i = waiting.findIndex((w) => w.req === req);
+      if (i >= 0) waiting.splice(i, 1);
+      res.writeHead(503, { "Retry-After": "10", "Content-Type": "text/plain" }).end("Starting, try again in a few seconds.");
+    }, 90000);
+    waiting.push({ req, res, timer });
+  });
+  const listen = http.Server.prototype.listen;
+  listen.call(front, Number(process.env.PORT) || 9000);
+  http.Server.prototype.listen = function () {
+    if (this === front) return listen.apply(this, arguments);
+    medusa = this;
+    http.Server.prototype.listen = listen;
+    for (const w of waiting.splice(0)) {
+      clearTimeout(w.timer);
+      medusa.emit("request", w.req, w.res);
+    }
+    this.close = (cb) => front.close(cb);
+    process.nextTick(() => this.emit("listening"));
+    return this;
+  };
   process.chdir(SERVER);
   const start = require(path.join(MODULES, "@medusajs", "medusa", "dist", "commands", "start.js")).default;
   log("starting the server");
-  return start({ port: Number(process.env.PORT) || 9000, directory: SERVER });
+  return start({ port: Number(process.env.PORT) || 9000, directory: SERVER }).then(() => log("server ready"));
 }
 
 // ---------------------------------------------------------------- main
