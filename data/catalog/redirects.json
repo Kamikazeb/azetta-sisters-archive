@@ -858,6 +858,162 @@
   "reason": "Shopify password-reset links do not carry over: request a new one from /account"
  },
  {
+  "from": "/pages/mentions-legales",
+  "to": "/",
+  "permanent": true,
+  "reason": "page taken off the site"
+ },
+ {
+  "from": "/policies/legal-notice",
+  "to": "/",
+  "permanent": true,
+  "reason": "page taken off the site"
+ },
+ {
+  "from": "/en/pages/mentions-legales",
+  "to": "/en",
+  "permanent": true,
+  "reason": "page taken off the site"
+ },
+ {
+  "from": "/en/policies/legal-notice",
+  "to": "/en",
+  "permanent": true,
+  "reason": "page taken off the site"
+ },
+ {
+  "from": "/de/pages/mentions-legales",
+  "to": "/de",
+  "permanent": true,
+  "reason": "page taken off the site"
+ },
+ {
+  "from": "/de/policies/legal-notice",
+  "to": "/de",
+  "permanent": true,
+  "reason": "page taken off the site"
+ },
+ {
+  "from": "/es/pages/mentions-legales",
+  "to": "/es",
+  "permanent": true,
+  "reason": "page taken off the site"
+ },
+ {
+  "from": "/es/policies/legal-notice",
+  "to": "/es",
+  "permanent": true,
+  "reason": "page taken off the site"
+ },
+ {
+  "from": "/it/pages/mentions-legales",
+  "to": "/it",
+  "permanent": true,
+  "reason": "page taken off the site"
+ },
+ {
+  "from": "/it/policies/legal-notice",
+  "to": "/it",
+  "permanent": true,
+  "reason": "page taken off the site"
+ },
+ {
+  "from": "/nl/pages/mentions-legales",
+  "to": "/nl",
+  "permanent": true,
+  "reason": "page taken off the site"
+ },
+ {
+  "from": "/nl/policies/legal-notice",
+  "to": "/nl",
+  "permanent": true,
+  "reason": "page taken off the site"
+ },
+ {
+  "from": "/pl/pages/mentions-legales",
+  "to": "/pl",
+  "permanent": true,
+  "reason": "page taken off the site"
+ },
+ {
+  "from": "/pl/policies/legal-notice",
+  "to": "/pl",
+  "permanent": true,
+  "reason": "page taken off the site"
+ },
+ {
+  "from": "/sv/pages/mentions-legales",
+  "to": "/sv",
+  "permanent": true,
+  "reason": "page taken off the site"
+ },
+ {
+  "from": "/sv/policies/legal-notice",
+  "to": "/sv",
+  "permanent": true,
+  "reason": "page taken off the site"
+ },
+ {
+  "from": "/da/pages/mentions-legales",
+  "to": "/da",
+  "permanent": true,
+  "reason": "page taken off the site"
+ },
+ {
+  "from": "/da/policies/legal-notice",
+  "to": "/da",
+  "permanent": true,
+  "reason": "page taken off the site"
+ },
+ {
+  "from": "/en-us/pages/mentions-legales",
+  "to": "/en-us",
+  "permanent": true,
+  "reason": "page taken off the site"
+ },
+ {
+  "from": "/en-us/policies/legal-notice",
+  "to": "/en-us",
+  "permanent": true,
+  "reason": "page taken off the site"
+ },
+ {
+  "from": "/en-ca/pages/mentions-legales",
+  "to": "/en-ca",
+  "permanent": true,
+  "reason": "page taken off the site"
+ },
+ {
+  "from": "/en-ca/policies/legal-notice",
+  "to": "/en-ca",
+  "permanent": true,
+  "reason": "page taken off the site"
+ },
+ {
+  "from": "/fr-ca/pages/mentions-legales",
+  "to": "/fr-ca",
+  "permanent": true,
+  "reason": "page taken off the site"
+ },
+ {
+  "from": "/fr-ca/policies/legal-notice",
+  "to": "/fr-ca",
+  "permanent": true,
+  "reason": "page taken off the site"
+ },
+ {
+  "from": "/fr-ch/pages/mentions-legales",
+  "to": "/fr-ch",
+  "permanent": true,
+  "reason": "page taken off the site"
+ },
+ {
+  "from": "/fr-ch/policies/legal-notice",
+  "to": "/fr-ch",
+  "permanent": true,
+  "reason": "page taken off the site"
+ },
+ {
   "from": "/fr",
   "to": "/",
   "permanent": true,

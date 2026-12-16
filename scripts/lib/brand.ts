@@ -18,6 +18,10 @@ export const BRAND = {
   phone: "+33 6 59 16 17 29",
 };
 
+/** Pages and policies taken off the site (the legal notice); their addresses redirect to the home page. */
+export const REMOVED_PAGES = new Set(["mentions-legales"]);
+export const REMOVED_POLICIES = new Set(["legal-notice"]);
+
 /** Keys whose values record where data came from; never shown on the site. */
 const PROVENANCE_KEYS = new Set(["sourceUrl", "sourcePath", "src", "srcSmall", "translations", "handle", "productHandles"]);
 

@@ -34,7 +34,7 @@ import {
   splitPrefix,
 } from "./lib/config";
 import { assetKey } from "./lib/assets";
-import { rebrand } from "./lib/brand";
+import { rebrand, REMOVED_PAGES, REMOVED_POLICIES } from "./lib/brand";
 import { applyStory } from "./lib/story";
 import type {
   Article,
@@ -804,7 +804,12 @@ async function main() {
     // Brand normalization (former name, contact email, domain) — see scripts/lib/brand.ts.
     home.sections = home.sections.filter((x) => !x.texts.some((t) => /@azetta_sisters/i.test(t)));
     // Brand story (village weavers' cooperative) — see scripts/lib/story.ts.
-    catalogs.push(applyStory(rebrand({ storefront: sf, capturedAt, home, blogTitle, products, collections, pages, articles, policies })));
+    // Pages taken off the site (see REMOVED_PAGES in scripts/lib/brand.ts).
+    const shownPages = pages.filter((x) => !REMOVED_PAGES.has(x.handle));
+    const shownPolicies = policies.filter((x) => !REMOVED_POLICIES.has(x.handle));
+    catalogs.push(
+      applyStory(rebrand({ storefront: sf, capturedAt, home, blogTitle, products, collections, pages: shownPages, articles, policies: shownPolicies })),
+    );
     console.log(
       `  [${loc.padEnd(5)}] ${products.length} products · ${collections.length} collections · ${pages.length} pages · ${articles.length} articles · ${policies.length} policies · ${sf.currency}`,
     );
@@ -852,6 +857,8 @@ async function main() {
     for (const section of ["login", "register", "addresses", "orders", "activate", "recover"]) {
       redirects.push({ from: `${p}/account/${section}/:path*`, to: `${p}/account`, permanent: true, reason: "Shopify account pages are merged into /account" });
     }
+    for (const h of REMOVED_PAGES) redirects.push({ from: `${p}/pages/${h}`, to: p || "/", permanent: true, reason: "page taken off the site" });
+    for (const h of REMOVED_POLICIES) redirects.push({ from: `${p}/policies/${h}`, to: p || "/", permanent: true, reason: "page taken off the site" });
     redirects.push({ from: `${p}/account/reset/:id/:token`, to: `${p}/account`, permanent: true, reason: "Shopify password-reset links do not carry over: request a new one from /account" });
   }
   redirects.push({ from: "/fr", to: "/", permanent: true, reason: "the default French storefront lives at / (as on the source)" });

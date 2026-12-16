@@ -136,7 +136,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
                         <Link href={L(`/policies/${p.handle}`)}>{p.title}</Link>
                       </li>
                     ))}
-                    {["mentions-legales", "cgv", "politique-de-confidentialite"].filter(has).map((h) => (
+                    {["cgv", "politique-de-confidentialite"].filter(has).map((h) => (
                       <li key={h}>
                         <Link href={L(`/pages/${h}`)}>{pageTitle(h)}</Link>
                       </li>
