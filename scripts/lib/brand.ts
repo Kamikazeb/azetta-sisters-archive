@@ -14,8 +14,8 @@ export const BRAND = {
   domain: "www.taraknasisters.fr",
   /** Owner and publication director, named in the legal notices and terms. */
   owner: "Ouafaa Sehbani",
-  /** Custom-order (sur-mesure) contact line. */
-  customOrderPhone: "+33 6 59 16 17 29",
+  /** Contact phone, everywhere on the site. */
+  phone: "+33 6 59 16 17 29",
 };
 
 /** Keys whose values record where data came from; never shown on the site. */
@@ -33,8 +33,8 @@ export function rebrandText(s: string): string {
       // Owner / publication director in the legal pages (the source named the former owner).
       .replace(/Directeur de la publication : Sophie Ingen Housz/gi, `Directrice de la publication : ${BRAND.owner}`)
       .replace(/Sophie Ingen Housz/gi, BRAND.owner)
-      // Sur-mesure page contact (the only place the number is written "+33 (0) …").
-      .replace(/\+33 \(0\) 6 30 23 83 06/g, BRAND.customOrderPhone)
+      // Contact phone, in every way the source wrote the old number.
+      .replace(/(?:\+33[\s.]*(?:\(0\)\s*)?|\b0)6[ .]?30[ .]?23[ .]?83[ .]?06\b/g, BRAND.phone)
       // Old name written in Tifinagh.
       .replace(/\s*\(ⴰⵥⵟⵟⴰ\)/g, "")
       .replace(/ⴰⵥⵟⵟⴰ/g, "")
