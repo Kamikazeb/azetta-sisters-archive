@@ -27,7 +27,7 @@ const PROVENANCE_KEYS = new Set(["sourceUrl", "sourcePath", "src", "srcSmall", "
 
 export function rebrandText(s: string): string {
   return (
-    scrubContactDetails(s)
+    scrubShopify(scrubContactDetails(s))
       // Paragraphs explaining the meaning of the old name ("Azetta (ⴰⵥⵟⵟⴰ), in Tamazight, evokes weaving…").
       .replace(/<p>(?:<strong>)?\s*Azetta\s*\(ⴰⵥⵟⵟⴰ\)(?:<\/strong>)?[^]*?<\/p>\s*/g, "")
       // Contact details.
@@ -127,4 +127,70 @@ export function scrubContactDetails(html: string): string {
   // "Call us at , email us at <a…>": the number was missing in the source.
   s = s.replace(/ ,(\s[^<]{0,80}<a href="mailto:)/g, ` ${BRAND.phone},$1`);
   return s.split(MARK).join("").replace(/<(ul|ol)(\s[^>]*)?>\s*<\/\1>/g, "");
+}
+
+/*
+ * The privacy policy and terms came from Shopify's templates. The shop no longer runs on Shopify:
+ * sentences saying the site is hosted on / powered by Shopify now name Hostinger, Shopify is taken
+ * out of lists of parties, and sentences only about Shopify (its own policies, trademarks, links,
+ * template notes to the merchant) are removed.
+ */
+const HOSTING_WORDS =
+  /propulsé|hébergé|powered by|hosted by|hosted on|betrieben|gehostet|alojad|impulsad|con tecnología de|ospitat|basat[oaie] su|gehost|aangedreven|mogelijk gemaakt door|hostowan|obsługiwan|oparty na|opart[ya] na|drivs av|hostas av|drevet af|hostet af|baseret på|wird von Shopify|von Shopify betrieben|świadczone przez/i;
+const CONJ = "ou|or|oder|o|of|lub|eller|et|and|und|y|e|en|i|og|och|ni";
+const TAG = "\u2063T(\\d+)\u2063";
+
+function scrubShopifySentence(sentence: string): string {
+  if (!/shopify/i.test(sentence)) return sentence;
+  // The list of Shopify's legal entities ("Shopify Inc., Shopify Commerce Singapore…, depending on where…").
+  if (/Singapore/i.test(sentence)) return "";
+  // Shopify as one party in a list: "Tarakna Sisters, Shopify or a third party", "we, Shopify and our partners".
+  let t = sentence
+    // "shared with Shopify, as well as with third parties" → "shared with third parties".
+    .replace(/\b(avec|with|con|mit|met|med|z)\s+Shopify,?\s+(?:ainsi qu[’']|as well as\s+|nonché\s+|sowie\s+|así como\s+|samt\s+|oraz\s+|evenals\s+|såvel som\s+)(?=\1\b)/gi, "")
+    .replace(new RegExp(",\\s*Shopify(?:\\s+Inc\\.?)?,\\s*(?=(?:" + CONJ + ")\\s)", "gi"), " ")
+    .replace(new RegExp(",\\s*Shopify(?:\\s+Inc\\.?)?(?=\\s*,|\\s+(?:" + CONJ + ")\\s)", "gi"), "");
+  if (!/shopify/i.test(t)) return t;
+  // "hosted on / powered by Shopify" → Hostinger.
+  if (HOSTING_WORDS.test(t)) {
+    return t
+      .replace(/Shopify Inc\.?/g, "Hostinger International Ltd.")
+      .replace(/SHOPIFY/g, "HOSTINGER")
+      .replace(/Shopify/gi, "Hostinger");
+  }
+  // "…, OR THOSE OF SHOPIFY AND ITS AFFILIATES, …" in a long list.
+  const chunks = t.split(",");
+  if (chunks.length >= 4) t = chunks.filter((c) => !(/shopify/i.test(c) && c.length < 90)).join(",");
+  // "with Shopify, service providers and other third parties".
+  t = t.replace(/(?<=\b(?:with|avec|con|mit|met|med|z|ze)\s)Shopify,\s+(?=\p{Ll})/gu, "");
+  // Anything else is about Shopify itself.
+  return /shopify/i.test(t) ? "" : t;
+}
+
+export function scrubShopify(html: string): string {
+  if (!/shopify/i.test(html)) return html;
+  // Template notes to the merchant ("[NOTE TO MERCHANT: …]", "[LINK]") and Shopify links, with their text.
+  let s = html
+    .replace(/\s*\[(?:[^\]]*?\p{Lu}{3,}[^\]]*?)\]/gu, "")
+    // A link to Shopify counts as a mention, so its sentence is rewritten or dropped as a whole.
+    .replace(/<a\s[^>]*href="[^"]*shopify[^"]*"[^>]*>[\s\S]*?<\/a>/gi, "Shopify")
+    .replace(/https?:\/\/[^\s<"]*shopify[^\s<"]*/gi, "Shopify");
+  s = s.replace(/<(p|li|h[1-6]|td)(\s[^>]*)?>([\s\S]*?)<\/\1>/g, (whole, tag: string, attrs = "", inner: string) => {
+    if (!/shopify/i.test(inner)) return whole;
+    if (/^h/.test(tag)) return `<${tag}${attrs}>${inner.replace(/Shopify/g, "Hostinger")}</${tag}>`;
+    // Sentences, with tags set aside so their attributes do not split them.
+    const tags: string[] = [];
+    const flat = inner
+      .replace(/<[^>]+>/g, (t) => `\u2063T${tags.push(t) - 1}\u2063`)
+      .replace(/\b(Inc|Ltd|Pte|Co|S\.A|e\.g|i\.e|p\.ex|z\.B|bzw|ca|etc)\./g, "$1\u2064");
+    const kept = flat
+      .split(/(?<=[.!?;:])\s+/)
+      .map(scrubShopifySentence)
+      .filter((x) => x.replace(new RegExp(TAG, "g"), "").trim() !== "")
+      .join(" ");
+    const out = kept.replace(new RegExp(TAG, "g"), (_m, i) => tags[Number(i)]).replace(/\u2064/g, ".");
+    const text = out.replace(/<[^>]+>/g, "").replace(/&nbsp;|\u00a0/g, " ").trim();
+    return text === "" ? "" : `<${tag}${attrs}>${out}</${tag}>`;
+  });
+  return s.replace(/<(ul|ol)(\s[^>]*)?>\s*<\/\1>/g, "");
 }
