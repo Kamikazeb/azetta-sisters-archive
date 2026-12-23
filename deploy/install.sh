@@ -75,7 +75,7 @@ FIRST_RUN=1; [ -f "$BENV" ] && FIRST_RUN=0
 # ---------------------------------------------------------------- questions
 bold "A few questions"
 CUR_DOMAIN="$(env_get "$BENV" STOREFRONT_URL | sed -E 's#https?://(www\.)?##')"
-ask DOMAIN "Website domain (without www)" "${CUR_DOMAIN:-taraknasisters.fr}"
+ask DOMAIN "Website domain (without www)" "${CUR_DOMAIN:-taraknasisters.org}"
 DOMAIN="${DOMAIN#www.}"
 ask CERT_EMAIL "Email for HTTPS certificate notices" "info@$DOMAIN"
 if [ "$FIRST_RUN" = 1 ] || [ -n "${ADMIN_PASSWORD:-}" ]; then

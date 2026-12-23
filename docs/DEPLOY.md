@@ -6,8 +6,8 @@ The shop has two parts. Both run on your dedicated server.
 
 | Part | Folder | Runs on | Public address |
 |---|---|---|---|
-| Website (Next.js) | `/` | port 3000 | https://www.taraknasisters.fr |
-| Shop backend + admin (Medusa) | `backend/` | port 9000 | https://api.taraknasisters.fr (admin: `/app`) |
+| Website (Next.js) | `/` | port 3000 | https://www.taraknasisters.org |
+| Shop backend + admin (Medusa) | `backend/` | port 9000 | https://api.taraknasisters.org (admin: `/app`) |
 
 They rely on PostgreSQL (the database), Redis (background jobs), nginx (HTTPS, in front of both) and PM2 (keeps both running and restarts them after a reboot).
 
@@ -18,7 +18,7 @@ They rely on PostgreSQL (the database), Redis (background jobs), nginx (HTTPS, i
 ## 0. Before you start
 
 - **Server OS:** in hPanel → your dedicated server → *OS & Panel*, install **Ubuntu 24.04** (plain, no control panel). Note the server's IP address and root password.
-- **DNS:** in hPanel → *Domains* → taraknasisters.fr → *DNS*, point these to the server IP. Changes take a few minutes to a few hours.
+- **DNS:** in hPanel → *Domains* → taraknasisters.org → *DNS*, point these to the server IP. Changes take a few minutes to a few hours.
 
   | Type | Name | Value |
   |---|---|---|
@@ -28,7 +28,7 @@ They rely on PostgreSQL (the database), Redis (background jobs), nginx (HTTPS, i
 
 - **GitHub access token** (the code is in a private repository): on GitHub → *Settings → Developer settings → Personal access tokens → Fine-grained tokens* → *Generate new token*. Repository access: only `azetta-sisters-archive`. Permissions: *Contents: Read-only*. Copy the token (it starts with `github_pat_`).
 - **PayPal:** a PayPal **Business** account. On https://developer.paypal.com → *Apps & Credentials*, create an app. Start in **Sandbox** (test money). Switch to **Live** when the tests pass (step 9).
-- **Email:** the password of the mailbox `info@taraknasisters.fr` (hPanel → *Emails*). The shop uses it to send order confirmations.
+- **Email:** the password of the mailbox `info@taraknasisters.org` (hPanel → *Emails*). The shop uses it to send order confirmations.
 
 > **Already deploying the website from GitHub with Hostinger's automatic deploy?** Once the domain points at the dedicated server, turn that deploy off in hPanel. Otherwise the two copies compete for the same domain. Pushing to `main` then no longer updates the site by itself: run the update command in [Updating](#updating) instead.
 
@@ -59,16 +59,16 @@ It asks:
 
 | Question | Answer |
 |---|---|
-| Website domain | Press Enter (`taraknasisters.fr`) |
+| Website domain | Press Enter (`taraknasisters.org`) |
 | Email for HTTPS certificate notices | Press Enter, or type another email |
 | Admin login email and password | What you will use to sign in to the admin. Choose a strong password |
 | PayPal Client ID and Secret | From your PayPal app (Sandbox first). Press Enter to skip for now |
 | sandbox or live | `sandbox` while testing |
-| Mailbox password | The password of info@taraknasisters.fr. Press Enter to skip for now |
+| Mailbox password | The password of info@taraknasisters.org. Press Enter to skip for now |
 
 Then it works on its own for about 20–30 minutes: system software, database, the 270 products in 9 languages, the admin login, building the website and backend, and HTTPS. At the end it shows the addresses, and what is still missing, if anything.
 
-**4. Sign in** at **https://api.taraknasisters.fr/app** with the admin email and password you chose. Then go through [step 8](#8-settings-to-check-in-the-admin-before-going-live) (shipping prices, VAT) and [step 9](#9-paypal-test-then-go-live) (test a payment, then switch PayPal to live).
+**4. Sign in** at **https://api.taraknasisters.org/app** with the admin email and password you chose. Then go through [step 8](#8-settings-to-check-in-the-admin-before-going-live) (shipping prices, VAT) and [step 9](#9-paypal-test-then-go-live) (test a payment, then switch PayPal to live).
 
 **Skipped something, or the DNS was not ready yet?** Run `bash /var/www/tarakna/deploy/install.sh` again. It keeps everything already done, asks only for what is still missing (PayPal keys, mailbox password), and turns on HTTPS once the DNS points to the server.
 
@@ -147,7 +147,7 @@ At the end, the seed prints a line like `Publishable API key: pk_…`. **Copy it
 Create your admin login:
 
 ```bash
-npx medusa user -e info@taraknasisters.fr -p 'A-STRONG-PASSWORD'
+npx medusa user -e info@taraknasisters.org -p 'A-STRONG-PASSWORD'
 ```
 
 ## 5. Configure the website
@@ -186,12 +186,12 @@ cp /var/www/tarakna/deploy/nginx.conf /etc/nginx/sites-available/tarakna
 ln -s ../sites-available/tarakna /etc/nginx/sites-enabled/tarakna
 rm -f /etc/nginx/sites-enabled/default
 nginx -t && systemctl reload nginx
-certbot --nginx -d taraknasisters.fr -d www.taraknasisters.fr -d api.taraknasisters.fr
+certbot --nginx -d taraknasisters.org -d www.taraknasisters.org -d api.taraknasisters.org
 ```
 
 Certbot asks for an email address and turns on HTTPS. Certificates renew automatically.
 
-Open https://www.taraknasisters.fr, and sign in to the admin at **https://api.taraknasisters.fr/app**.
+Open https://www.taraknasisters.org, and sign in to the admin at **https://api.taraknasisters.org/app**.
 
 ## 8. Settings to check in the admin before going live
 
@@ -222,7 +222,7 @@ Changes to products, prices and collections appear on the website within seconds
 **Webhook** (lets an order go through even if the customer closes the browser right after paying):
 your PayPal app → *Webhooks* → *Add Webhook*:
 
-- URL: `https://api.taraknasisters.fr/hooks/payment/paypal_paypal`
+- URL: `https://api.taraknasisters.org/hooks/payment/paypal_paypal`
 - Events: *Checkout order approved*, *Payment authorization created*, *Payment capture completed*, *Payment capture denied*
 
 Copy the **Webhook ID** into `PAYPAL_WEBHOOK_ID` in `backend/.env`.
@@ -261,9 +261,9 @@ If the backend is down, the website keeps showing the whole catalog (from the co
 
 ## Optional: website on Hostinger web hosting instead
 
-You can keep the website on Hostinger's Node.js hosting with automatic deploys from GitHub, and run only the backend on the dedicated server (steps 1–4, plus step 7 for `api.taraknasisters.fr` only). In the hosting's environment-variable settings, set the variables from `.env.example`, with:
+You can keep the website on Hostinger's Node.js hosting with automatic deploys from GitHub, and run only the backend on the dedicated server (steps 1–4, plus step 7 for `api.taraknasisters.org` only). In the hosting's environment-variable settings, set the variables from `.env.example`, with:
 
-- `MEDUSA_BACKEND_URL=https://api.taraknasisters.fr`. The website must reach the backend over the internet, not `127.0.0.1`.
-- The backend's `STOREFRONT_URL` must still be `https://www.taraknasisters.fr`. Its `/api/revalidate` endpoint is how the site refreshes after edits.
+- `MEDUSA_BACKEND_URL=https://api.taraknasisters.org`. The website must reach the backend over the internet, not `127.0.0.1`.
+- The backend's `STOREFRONT_URL` must still be `https://www.taraknasisters.org`. Its `/api/revalidate` endpoint is how the site refreshes after edits.
 
 Running both on the dedicated server is simpler and faster, which is why it is the main path above.

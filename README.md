@@ -93,8 +93,8 @@ What each source field becomes:
 **Branding.** The source still carries the former name. `scripts/lib/brand.ts` rewrites every imported string on each import:
 
 - "Azetta Sisters" becomes "Tarakna Sisters"
-- the contact email becomes `info@taraknasisters.fr`
-- the website domain becomes `www.taraknasisters.fr`
+- the contact email becomes `info@taraknasisters.org`
+- the website domain becomes `www.taraknasisters.org`
 - the paragraph explaining the old name's meaning, the old name in Tifinagh and the old Instagram handle are removed
 
 Provenance fields (source URLs) keep the original values; they are never shown on the site. To change the brand details, edit `BRAND` in that file and run `npm run import -- --no-media`.

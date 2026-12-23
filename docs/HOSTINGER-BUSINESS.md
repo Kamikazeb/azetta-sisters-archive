@@ -4,8 +4,8 @@ No terminal needed: everything is done in **hPanel** (Hostinger) and on **supaba
 
 | Part | Where it runs | Address |
 |---|---|---|
-| Website (Next.js) | Hostinger, Node.js app (the one you already have) | https://www.taraknasisters.fr |
-| Shop backend and admin (Medusa) | Hostinger, a second Node.js app from the same GitHub repository | https://api.taraknasisters.fr (admin: https://api.taraknasisters.fr/app) |
+| Website (Next.js) | Hostinger, Node.js app (the one you already have) | https://www.taraknasisters.org |
+| Shop backend and admin (Medusa) | Hostinger, a second Node.js app from the same GitHub repository | https://api.taraknasisters.org (admin: https://api.taraknasisters.org/app) |
 | Database | Supabase (PostgreSQL) | none: only the backend connects to it |
 | Photos uploaded in the admin | Supabase Storage | public links in Supabase |
 
@@ -61,10 +61,10 @@ The backend needs three long random codes: `JWT_SECRET`, `COOKIE_SECRET` and `RE
 
 ## 4. Hostinger: create the backend app
 
-1. In hPanel, add a subdomain **api.taraknasisters.fr** (Domains → Subdomains), or choose it directly in the next step if hPanel offers it.
+1. In hPanel, add a subdomain **api.taraknasisters.org** (Domains → Subdomains), or choose it directly in the next step if hPanel offers it.
 2. Go to **Websites → Add website → Node.js app** (or **Node.js → Create application**), and choose **Import from GitHub**.
    - Repository: the shop's repository. Branch: `main`.
-   - Domain: `api.taraknasisters.fr`.
+   - Domain: `api.taraknasisters.org`.
    - Framework / preset: **Express** (or Other), not Next.js.
    - Node.js version: **22** (20 also works).
    - Build command: `npm run build`
@@ -77,23 +77,23 @@ The backend needs three long random codes: `JWT_SECRET`, `COOKIE_SECRET` and `RE
 | `APP` | `backend` |
 | `NODE_ENV` | `production` |
 | `DATABASE_URL` | the Supabase address from step 1 |
-| `MEDUSA_BACKEND_URL` | `https://api.taraknasisters.fr` |
-| `STOREFRONT_URL` | `https://www.taraknasisters.fr` |
-| `STORE_CORS` | `https://www.taraknasisters.fr,https://taraknasisters.fr` |
-| `ADMIN_CORS` | `https://api.taraknasisters.fr` |
-| `AUTH_CORS` | `https://www.taraknasisters.fr,https://taraknasisters.fr,https://api.taraknasisters.fr` |
+| `MEDUSA_BACKEND_URL` | `https://api.taraknasisters.org` |
+| `STOREFRONT_URL` | `https://www.taraknasisters.org` |
+| `STORE_CORS` | `https://www.taraknasisters.org,https://taraknasisters.org` |
+| `ADMIN_CORS` | `https://api.taraknasisters.org` |
+| `AUTH_CORS` | `https://www.taraknasisters.org,https://taraknasisters.org,https://api.taraknasisters.org` |
 | `JWT_SECRET` | secret code 1 |
 | `COOKIE_SECRET` | secret code 2 |
 | `REVALIDATE_SECRET` | secret code 3 |
 | `ADMIN_EMAIL` | the email you will sign in to the admin with |
 | `ADMIN_PASSWORD` | a strong password for the admin |
 | `S3_ENDPOINT`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, `S3_BUCKET`, `S3_FILE_URL` | from step 2 |
-| `STORE_EMAIL` | `info@taraknasisters.fr` |
+| `STORE_EMAIL` | `info@taraknasisters.org` |
 | `SMTP_HOST` | `smtp.hostinger.com` |
 | `SMTP_PORT` | `465` |
-| `SMTP_USER` | `info@taraknasisters.fr` |
+| `SMTP_USER` | `info@taraknasisters.org` |
 | `SMTP_PASS` | the password of that mailbox (hPanel → Emails) |
-| `SMTP_FROM` | `Tarakna Sisters <info@taraknasisters.fr>` |
+| `SMTP_FROM` | `Tarakna Sisters <info@taraknasisters.org>` |
 | `PAYPAL_CLIENT_ID` | from PayPal (see step 8) |
 | `PAYPAL_CLIENT_SECRET` | from PayPal |
 | `PAYPAL_ENVIRONMENT` | `sandbox` for testing, `live` to accept real payments |
@@ -106,13 +106,13 @@ The backend needs three long random codes: `JWT_SECRET`, `COOKIE_SECRET` and `RE
 You do nothing: the backend sets itself up.
 
 1. It creates its tables in Supabase.
-2. It starts and answers at https://api.taraknasisters.fr/health (the page shows `OK`).
+2. It starts and answers at https://api.taraknasisters.org/health (the page shows `OK`).
 3. In the background it loads the catalogue: products, prices, stock, collections, France and Europe shipping, PayPal. **This takes a few minutes, up to about 20,** the first time. The shop works meanwhile; products appear as they are loaded.
 4. It creates your admin login from `ADMIN_EMAIL` and `ADMIN_PASSWORD`.
 
 The app's **logs** in hPanel show the progress. The lines begin with `[hosting:backend]`, and `setup done` means it has finished.
 
-After that, sign in at **https://api.taraknasisters.fr/app**. Once you have signed in, you can delete `ADMIN_PASSWORD` from the environment variables. Change the password in the admin if you like.
+After that, sign in at **https://api.taraknasisters.org/app**. Once you have signed in, you can delete `ADMIN_PASSWORD` from the environment variables. Change the password in the admin if you like.
 
 Each redeploy runs the same checks again. They are quick, and they never duplicate or overwrite products you edited.
 
@@ -126,13 +126,13 @@ Open your **existing website app** in hPanel → **Environment variables**, and 
 
 | Name | Value |
 |---|---|
-| `MEDUSA_BACKEND_URL` | `https://api.taraknasisters.fr` |
-| `NEXT_PUBLIC_MEDUSA_BACKEND_URL` | `https://api.taraknasisters.fr` |
+| `MEDUSA_BACKEND_URL` | `https://api.taraknasisters.org` |
+| `NEXT_PUBLIC_MEDUSA_BACKEND_URL` | `https://api.taraknasisters.org` |
 | `NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY` | the `pk_...` key from step 5 |
 | `NEXT_PUBLIC_PAYPAL_CLIENT_ID` | the same PayPal client ID as the backend |
 | `NEXT_PUBLIC_PAYPAL_INTENT` | `capture` |
 | `REVALIDATE_SECRET` | the same secret code 3 as the backend |
-| `SITE_URL` | `https://www.taraknasisters.fr` |
+| `SITE_URL` | `https://www.taraknasisters.org` |
 
 Do **not** set `APP` on the website app. Then click **Redeploy**: `NEXT_PUBLIC_` settings only take effect after a new build.
 
