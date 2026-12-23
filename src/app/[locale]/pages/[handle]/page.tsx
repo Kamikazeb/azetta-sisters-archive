@@ -2,8 +2,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import ContactForm from "@/components/ContactForm";
+import JsonLd from "@/components/JsonLd";
 import { alternates, getCatalog, href, storefronts } from "@/lib/catalog";
 import { t } from "@/lib/i18n";
+import { breadcrumbs, ORGANIZATION_ID, pageNode, questions } from "@/lib/structured-data";
 import { img } from "@/lib/view";
 
 export const dynamicParams = false;
@@ -26,6 +28,8 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   };
 }
 
+const PAGE_TYPES: Record<string, string> = { faq: "FAQPage", "contact-1": "ContactPage", "notre-projet": "AboutPage" };
+
 /** Pages whose source copy is the brand story get the editorial hero with photography. */
 const STORY_PAGES = new Set(["notre-projet", "sur-mesure", "le-journal-des-sisters", "decouvrir-lart-du-zouak"]);
 
@@ -43,6 +47,15 @@ export default async function ContentPageRoute({ params }: P) {
 
   return (
     <>
+      <JsonLd
+        data={[
+          pageNode(c, PAGE_TYPES[handle] ?? "WebPage", p.title, `/pages/${handle}`, {
+            description: p.seoDescription ?? (p.excerpt || undefined),
+            mainEntity: handle === "faq" ? questions(p.bodyHtml) : PAGE_TYPES[handle] ? { "@id": ORGANIZATION_ID } : undefined,
+          }),
+          breadcrumbs(c, [[p.title, `/pages/${handle}`]]),
+        ]}
+      />
       <section className={`wrap page-hero${isStory && heroImage ? "" : " no-media"}`}>
         <div>
           <nav aria-label="Breadcrumb">

@@ -3,10 +3,12 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import CollectionBrowser, { type BrowseItem } from "@/components/CollectionBrowser";
+import JsonLd from "@/components/JsonLd";
 import ProductCard from "@/components/ProductCard";
 import { alternates, getCatalog, href, storefronts } from "@/lib/catalog";
 import { findCollection, findProduct, getShop, productsInCollection } from "@/lib/shop";
 import { t } from "@/lib/i18n";
+import { breadcrumbs, itemList, pageNode } from "@/lib/structured-data";
 import { img, toCard } from "@/lib/view";
 
 // New products and collections created in the admin render on first visit.
@@ -87,6 +89,15 @@ export default async function CollectionPage({ params }: P) {
 
   return (
     <>
+      <JsonLd
+        data={[
+          pageNode(c, "CollectionPage", title, `/collections/${handle}`, {
+            description: col.seoDescription ?? undefined,
+            mainEntity: itemList(c, products.map((p) => ({ name: p.title, path: `/products/${p.handle}` }))),
+          }),
+          breadcrumbs(c, [[s.collections, "/collections"], [title, `/collections/${handle}`]]),
+        ]}
+      />
       <section className={`wrap page-hero${col.image ? "" : " no-media"}`}>
         <div>
           <nav aria-label="Breadcrumb">

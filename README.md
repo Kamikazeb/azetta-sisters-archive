@@ -139,6 +139,17 @@ The same rules apply under every locale prefix.
 
 **Commerce.** The bag is a Medusa cart in the storefront's region (EUR, USD, CAD or CHF). Checkout collects the address, offers the delivery methods for that country and pays with PayPal Buttons; the backend verifies the amount with PayPal before it creates the order. Customers can create an account to see their orders; orders placed while signed in are linked to it. The contact, custom-order and newsletter forms save to the backend (admin → *Messages*) and email the shop. Product data is cached for 5 minutes and refreshed by the backend on every catalog change (`/api/revalidate`). If the backend is unreachable, pages fall back to the imported snapshot and ordering is disabled.
 
+**Search engines and AI agents.** All of this is generated from the live catalog; the shop's name, address, contact details and social profiles are in `src/lib/site.ts`.
+
+| Address | Content |
+|---|---|
+| `/robots.txt`, `/sitemap.xml` | Crawl policy with content signals (search and AI answers allowed, AI training not), every indexable page of the 13 storefronts |
+| `/llms.txt` | Summary of the site with links to its key pages |
+| any page + `.md` (`/index.md`), or `Accept: text/markdown` | Markdown version of the page, announced in its `Link` header |
+| `/mcp` | Read-only MCP server (Streamable HTTP): search the catalog, list collections, read pages. Described by `/.well-known/mcp/server-card.json` and `/.well-known/ai-catalog.json` |
+
+Pages also carry JSON-LD (`src/lib/structured-data.ts`) and register WebMCP tools for in-browser agents (`src/components/AgentTools.tsx`). `/about` and `/contact` redirect to the matching pages.
+
 ## Design
 
 An editorial direction for Tarakna Sisters, drawn from undyed wool and Middle Atlas earth:

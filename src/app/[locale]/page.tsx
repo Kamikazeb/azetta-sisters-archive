@@ -1,9 +1,11 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
 import ProductCard from "@/components/ProductCard";
 import { alternates, getCatalog, href } from "@/lib/catalog";
 import { findCollection, findProduct, getShop, productsInCollection } from "@/lib/shop";
 import { t } from "@/lib/i18n";
+import { itemList, ORGANIZATION_ID, pageNode } from "@/lib/structured-data";
 import { img, toCard } from "@/lib/view";
 import type { Product } from "@/lib/types";
 
@@ -72,6 +74,15 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
   return (
     <>
+      <JsonLd
+        data={[
+          pageNode(c, "WebPage", c.home.seoTitle ?? "Tarakna Sisters", "/", {
+            description: c.home.seoDescription ?? undefined,
+            about: { "@id": ORGANIZATION_ID },
+            mainEntity: itemList(c, tileList.map((x) => ({ name: x.title, path: `/collections/${x.handle}` }))),
+          }),
+        ]}
+      />
       <section className="wrap hero" aria-labelledby="hero-title">
         <div className="hero-copy">
           <p className="eyebrow">{slideshow?.texts[0] ?? s.handwoven}</p>

@@ -13,6 +13,10 @@ import { findCollection, findProduct, getShop, productsInCollection } from "@/li
 import { t } from "@/lib/i18n";
 import { img } from "@/lib/view";
 import { Logo } from "@/components/Logo";
+import AgentTools from "@/components/AgentTools";
+import JsonLd from "@/components/JsonLd";
+import { EMAIL, PHONE, PHONE_LABEL, SITE_URL } from "@/lib/site";
+import { siteNodes } from "@/lib/structured-data";
 
 
 /** Product data comes from the shop backend: refresh at least every 5 minutes. */
@@ -30,7 +34,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const c = getCatalog(locale);
   const shop = await getShop(locale);
   return {
-    metadataBase: new URL(process.env.SITE_URL ?? "http://localhost:3000"),
+    metadataBase: new URL(SITE_URL),
     title: { default: c.home.seoTitle ?? "Tarakna Sisters", template: "%s · Tarakna Sisters" },
     description: c.home.seoDescription ?? undefined,
     icons: {
@@ -82,6 +86,8 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   return (
     <html lang={sf.hreflang}>
       <body>
+        <JsonLd data={siteNodes(c)} />
+        <AgentTools locale={locale} currency={sf.currency} />
         <BagProvider currency={sf.currency} lang={sf.lang}>
           <Header nav={nav} />
           <main id="main" tabIndex={-1}>
@@ -118,13 +124,24 @@ export default async function LocaleLayout({ children, params }: { children: Rea
                 <nav aria-label="Tarakna Sisters">
                   <h2>Tarakna Sisters</h2>
                   <ul>
-                    {[STORY, BESPOKE, FAQ, CONTACT, "le-journal-des-sisters"].filter(has).map((h) => (
+                    {has(STORY) && (
+                      <li>
+                        <Link href={L("/about")}>{s.about}</Link>
+                      </li>
+                    )}
+                    {[BESPOKE, FAQ, CONTACT, "le-journal-des-sisters"].filter(has).map((h) => (
                       <li key={h}>
                         <Link href={L(`/pages/${h}`)}>{pageTitle(h)}</Link>
                       </li>
                     ))}
                     <li>
                       <Link href={L("/blogs/infos")}>{c.blogTitle ?? s.journal}</Link>
+                    </li>
+                    <li>
+                      <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+                    </li>
+                    <li>
+                      <a href={`tel:${PHONE}`}>{PHONE_LABEL}</a>
                     </li>
                   </ul>
                 </nav>

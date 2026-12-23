@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
 import ProductBuy from "@/components/ProductBuy";
 import ProductCard from "@/components/ProductCard";
 import ProductGallery from "@/components/ProductGallery";
@@ -8,6 +9,8 @@ import { alternates, getCatalog, href, storefronts } from "@/lib/catalog";
 import { findCollection, findProduct, getShop, productsInCollection } from "@/lib/shop";
 import { formatDate } from "@/lib/format";
 import { t } from "@/lib/i18n";
+import { absolute } from "@/lib/site";
+import { breadcrumbs, ORGANIZATION_ID } from "@/lib/structured-data";
 import { img, toCard } from "@/lib/view";
 
 // New products and collections created in the admin render on first visit.
@@ -66,17 +69,19 @@ export default async function ProductPage({ params }: P) {
     .slice(0, 4);
 
   const jsonLd = {
-    "@context": "https://schema.org",
     "@type": "Product",
     name: p.title,
+    url: absolute(L(`/products/${p.handle}`)),
     description: p.excerpt,
     brand: { "@type": "Brand", name: "Tarakna Sisters" },
-    image: p.images.slice(0, 4).map((m) => img(m)),
+    image: p.images.slice(0, 4).map((m) => absolute(img(m)!)),
     material: p.materials.join(", ") || undefined,
     offers: p.variants
       .filter((v) => v.price)
       .map((v) => ({
         "@type": "Offer",
+        url: absolute(L(`/products/${p.handle}`)),
+        seller: { "@id": ORGANIZATION_ID },
         price: v.price!.amount,
         priceCurrency: v.price!.currency,
         sku: v.sku ?? undefined,
@@ -160,7 +165,12 @@ export default async function ProductPage({ params }: P) {
           </div>
         </section>
       )}
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <JsonLd
+        data={[
+          jsonLd,
+          breadcrumbs(c, [...(primary ? [[primary.title, `/collections/${primary.handle}`] as [string, string]] : []), [p.title, `/products/${p.handle}`]]),
+        ]}
+      />
     </>
   );
 }

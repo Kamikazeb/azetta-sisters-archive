@@ -4,32 +4,9 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { formatPrice, localePath } from "@/lib/format";
 import { t } from "@/lib/i18n";
+import { searchDocs } from "@/lib/search";
 import type { SearchDoc } from "@/lib/types";
 import { SearchIcon } from "./Icons";
-
-const fold = (s: string) =>
-  s
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .replace(/[×x]/g, " x ");
-
-function score(d: SearchDoc, terms: string[]) {
-  const title = fold(d.t);
-  const col = fold(d.c);
-  const extra = fold(`${d.x} ${d.k}`);
-  let total = 0;
-  for (const term of terms) {
-    let s = 0;
-    if (title.split(/\W+/).some((w) => w.startsWith(term))) s += 6;
-    else if (title.includes(term)) s += 4;
-    if (col.includes(term)) s += 2;
-    if (extra.includes(term)) s += 1;
-    if (!s) return 0; // every term must match somewhere
-    total += s;
-  }
-  return total + (d.type === "product" ? 0.5 : 0);
-}
 
 export default function SearchView({ locale, lang, country, currency }: { locale: string; lang: string; country: string; currency: string }) {
   const s = t(lang);
@@ -57,15 +34,7 @@ export default function SearchView({ locale, lang, country, currency }: { locale
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q]);
 
-  const results = useMemo(() => {
-    const terms = fold(q).split(/\s+/).filter((x) => x.length > 1);
-    if (!docs || !terms.length) return [];
-    return docs
-      .map((d) => ({ d, s: score(d, terms) }))
-      .filter((x) => x.s > 0)
-      .sort((a, b) => b.s - a.s)
-      .map((x) => x.d);
-  }, [docs, q]);
+  const results = useMemo(() => (docs ? searchDocs(docs, q) : []), [docs, q]);
 
   const groups: { key: SearchDoc["type"]; title: string }[] = [
     { key: "product", title: s.products },

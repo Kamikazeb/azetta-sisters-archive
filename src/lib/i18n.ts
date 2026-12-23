@@ -30,6 +30,7 @@ type Dict = {
   curated: string;
   fromTheJournal: string;
   ourStory: string;
+  about: string;
   handwoven: string;
   pieces: (n: number) => string;
   filter: string;
@@ -125,6 +126,7 @@ const en: Dict = {
   curated: "Curated by the sisters",
   fromTheJournal: "From the journal",
   ourStory: "Our story",
+  about: "About us",
   handwoven: "Handwoven in the Middle Atlas",
   pieces: (n) => `${n} ${n === 1 ? "piece" : "pieces"}`,
   filter: "Filter",
@@ -216,6 +218,7 @@ const fr: Dict = {
   curated: "La sélection des sisters",
   fromTheJournal: "Le journal",
   ourStory: "Notre histoire",
+  about: "À propos",
   handwoven: "Tissés main dans le Moyen Atlas",
   pieces: (n) => `${n} ${n > 1 ? "pièces" : "pièce"}`,
   filter: "Filtrer",
@@ -304,6 +307,7 @@ const de: Dict = {
   curated: "Ausgewählt von den Sisters",
   fromTheJournal: "Aus dem Journal",
   ourStory: "Unsere Geschichte",
+  about: "Über uns",
   handwoven: "Handgewebt im Mittleren Atlas",
   pieces: (n) => `${n} ${n === 1 ? "Stück" : "Stücke"}`,
   filter: "Filtern",
@@ -395,6 +399,7 @@ const es: Dict = {
   curated: "La selección de las sisters",
   fromTheJournal: "Del diario",
   ourStory: "Nuestra historia",
+  about: "Sobre nosotras",
   handwoven: "Tejidas a mano en el Medio Atlas",
   pieces: (n) => `${n} ${n === 1 ? "pieza" : "piezas"}`,
   filter: "Filtrar",
@@ -485,6 +490,7 @@ const it: Dict = {
   curated: "La selezione delle sisters",
   fromTheJournal: "Dal journal",
   ourStory: "La nostra storia",
+  about: "Chi siamo",
   handwoven: "Tessuti a mano nel Medio Atlante",
   pieces: (n) => `${n} ${n === 1 ? "pezzo" : "pezzi"}`,
   filter: "Filtra",
@@ -574,6 +580,7 @@ const nl: Dict = {
   curated: "Gekozen door de sisters",
   fromTheJournal: "Uit het journal",
   ourStory: "Ons verhaal",
+  about: "Over ons",
   handwoven: "Handgeweven in de Midden-Atlas",
   pieces: (n) => `${n} ${n === 1 ? "stuk" : "stukken"}`,
   filter: "Filteren",
@@ -663,6 +670,7 @@ const pl: Dict = {
   curated: "Wybór sióstr",
   fromTheJournal: "Z dziennika",
   ourStory: "Nasza historia",
+  about: "O nas",
   handwoven: "Tkane ręcznie w Atlasie Średnim",
   pieces: (n) => `${n} szt.`,
   filter: "Filtruj",
@@ -755,6 +763,7 @@ const sv: Dict = {
   curated: "Systrarnas urval",
   fromTheJournal: "Från journalen",
   ourStory: "Vår historia",
+  about: "Om oss",
   handwoven: "Handvävda i Mellersta Atlas",
   pieces: (n) => `${n} st`,
   filter: "Filtrera",
@@ -845,6 +854,7 @@ const da: Dict = {
   curated: "Søstrenes udvalg",
   fromTheJournal: "Fra journalen",
   ourStory: "Vores historie",
+  about: "Om os",
   handwoven: "Håndvævet i Mellematlas",
   pieces: (n) => `${n} stk.`,
   filter: "Filtrér",

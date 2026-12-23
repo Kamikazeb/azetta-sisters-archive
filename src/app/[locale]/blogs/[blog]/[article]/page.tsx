@@ -1,10 +1,13 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
 import ProductCard from "@/components/ProductCard";
 import { alternates, getCatalog, href, storefronts } from "@/lib/catalog";
 import { findCollection, findProduct, getShop, productsInCollection } from "@/lib/shop";
 import { t } from "@/lib/i18n";
+import { absolute } from "@/lib/site";
+import { breadcrumbs, ORGANIZATION_ID, pageNode } from "@/lib/structured-data";
 import { img, toCard } from "@/lib/view";
 
 export const dynamicParams = false;
@@ -44,6 +47,19 @@ export default async function ArticlePage({ params }: P) {
 
   return (
     <article>
+      <JsonLd
+        data={[
+          pageNode(c, "BlogPosting", a.title, `/blogs/${blog}/${article}`, {
+            headline: a.title,
+            description: a.seoDescription ?? a.excerpt,
+            image: a.image ? absolute(img(a.image)!) : undefined,
+            datePublished: a.publishedAt ?? undefined,
+            author: { "@id": ORGANIZATION_ID },
+            publisher: { "@id": ORGANIZATION_ID },
+          }),
+          breadcrumbs(c, [[c.blogTitle ?? s.journal, `/blogs/${blog}`], [a.title, `/blogs/${blog}/${article}`]]),
+        ]}
+      />
       <header className="wrap" style={{ paddingBlock: "clamp(2.5rem,6vw,5rem) clamp(2rem,4vw,3rem)", textAlign: "center" }}>
         <nav aria-label="Breadcrumb">
           <ol className="crumbs" style={{ justifyContent: "center" }}>
