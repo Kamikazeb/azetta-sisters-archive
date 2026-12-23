@@ -155,7 +155,9 @@ If PayPal keys are added after the first start, the next redeploy adds PayPal to
 
 ## Updating
 
-Changes pushed to `main` redeploy both apps automatically, as the website already does today.
+Changes pushed to `main` are deployed by the GitHub workflow `.github/workflows/deploy-hostinger.yml`: it uploads the commit to the website (and to the backend when `backend/`, `hosting.cjs` or `package.json` changed) through the Hostinger API and starts their builds. It needs one repository secret, `HOSTINGER_API_TOKEN` (hPanel > profile > Account information > API), added on GitHub under Settings > Secrets and variables > Actions. To redeploy by hand: GitHub > Actions > Deploy to Hostinger > Run workflow, or `HOSTINGER_API_TOKEN=... deploy/hostinger-deploy.sh [website|backend]`.
+
+This replaces Hostinger's own Git connection, which does not need to be set up.
 
 ## Good to know
 

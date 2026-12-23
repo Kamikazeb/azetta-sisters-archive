@@ -1,0 +1,64 @@
+name: Deploy to Hostinger
+
+# Every push to main deploys the website (taraknasisters.org); the shop backend
+# (api.taraknasisters.org) is redeployed only when its code changed.
+# Needs the repository secret HOSTINGER_API_TOKEN (hPanel > Account > API).
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "What to deploy"
+        type: choice
+        options: [all, website, backend]
+        default: all
+
+concurrency:
+  group: hostinger-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check the token
+        id: token
+        env:
+          HOSTINGER_API_TOKEN: ${{ secrets.HOSTINGER_API_TOKEN }}
+        run: |
+          if [ -z "$HOSTINGER_API_TOKEN" ]; then
+            echo "::warning::HOSTINGER_API_TOKEN is not set; nothing was deployed."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Choose what to deploy
+        id: target
+        if: steps.token.outputs.ok == 'true'
+        run: |
+          if [ "${{ github.event_name }}" = workflow_dispatch ]; then
+            echo "value=${{ inputs.target }}" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          before="${{ github.event.before }}"
+          if [ -z "$before" ] || ! git cat-file -e "$before" 2>/dev/null; then
+            echo "value=all" >> "$GITHUB_OUTPUT"
+          elif git diff --name-only "$before" HEAD | grep -qE '^(backend/|hosting\.cjs$|package(-lock)?\.json$)'; then
+            echo "value=all" >> "$GITHUB_OUTPUT"
+          else
+            echo "value=website" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Deploy
+        if: steps.token.outputs.ok == 'true'
+        env:
+          HOSTINGER_API_TOKEN: ${{ secrets.HOSTINGER_API_TOKEN }}
+        run: bash deploy/hostinger-deploy.sh "${{ steps.target.outputs.value }}"
