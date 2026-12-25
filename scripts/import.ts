@@ -34,7 +34,7 @@ import {
   splitPrefix,
 } from "./lib/config";
 import { assetKey } from "./lib/assets";
-import { rebrand, REMOVED_PAGES, REMOVED_POLICIES } from "./lib/brand";
+import { rebrand, REMOVED_PAGES, REMOVED_POLICIES, REMOVED_PRODUCTS } from "./lib/brand";
 import { applyStory } from "./lib/story";
 import type {
   Article,
@@ -428,6 +428,7 @@ async function main() {
     for (const e of byType("product")) {
       const $ = await loadHtml(e);
       const handle = new URL(e.url).pathname.split("/").pop()!;
+      if (REMOVED_PRODUCTS.has(handle)) continue;
       if (!$) {
         unimported.push({ url: e.url, type: "product", reason: e.error ?? `HTTP ${e.status ?? "?"} at capture` });
         continue;

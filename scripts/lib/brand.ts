@@ -21,6 +21,15 @@ export const BRAND = {
 /** Pages and policies taken off the site (the legal notice); their addresses redirect to the home page. */
 export const REMOVED_PAGES = new Set(["mentions-legales"]);
 export const REMOVED_POLICIES = new Set(["legal-notice"]);
+/** Products taken down after a rights-holder complaint: never import or show them again. */
+export const REMOVED_PRODUCTS = new Set([
+  "inspiration-zellige-5",
+  "medina-vibes-12",
+  "atlas-fever-10",
+  "poterie-tamegroute-1",
+  "jarre-tamegroute-vert-olive-34-cm",
+  "jarre-tamegroute-brun-acajou-34-cm",
+]);
 
 /** Keys whose values record where data came from; never shown on the site. */
 const PROVENANCE_KEYS = new Set(["sourceUrl", "sourcePath", "src", "srcSmall", "translations", "handle", "productHandles"]);
