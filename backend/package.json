@@ -55,12 +55,13 @@
   },
   "packageManager": "npm@10.9.9",
   "overrides": {
+    "ajv": "^8.21.0",
     "@mapbox/node-pre-gyp": {
       "tar": "^8.2.3"
     },
     "@rushstack/node-core-library": {
-      "ajv": "^8.21.0",
       "semver": "^7.8.6"
-    }
+    },
+    "ajv-formats": "^3.0.1"
   }
 }
