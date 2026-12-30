@@ -1,0 +1,10 @@
+{
+  "name": "tarakna-sisters-intro",
+  "private": true,
+  "description": "Introduction page for Tarakna Sisters (taraknasisters.org).",
+  "scripts": {
+    "build": "node -e \"console.log('nothing to build')\"",
+    "start": "node server.js"
+  },
+  "engines": { "node": ">=18" }
+}

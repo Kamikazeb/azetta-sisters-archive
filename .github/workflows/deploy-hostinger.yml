@@ -1,7 +1,7 @@
 name: Deploy to Hostinger
 
-# Every push to main deploys the website (taraknasisters.org); the shop backend
-# (api.taraknasisters.org) is redeployed only when its code changed.
+# taraknasisters.org shows the introduction page (intro/), redeployed when intro/ changes;
+# the shop backend (api.taraknasisters.org) is redeployed when its code changes.
 # Needs the repository secret HOSTINGER_API_TOKEN (hPanel > Account > API).
 
 on:
@@ -51,14 +51,18 @@ jobs:
           before="${{ github.event.before }}"
           if [ -z "$before" ] || ! git cat-file -e "$before" 2>/dev/null; then
             echo "value=all" >> "$GITHUB_OUTPUT"
-          elif git diff --name-only "$before" HEAD | grep -qE '^(backend/|hosting\.cjs$|package(-lock)?\.json$)'; then
-            echo "value=all" >> "$GITHUB_OUTPUT"
           else
-            echo "value=website" >> "$GITHUB_OUTPUT"
+            changed=$(git diff --name-only "$before" HEAD)
+            web=$(echo "$changed" | grep -qE '^intro/' && echo 1 || true)
+            api=$(echo "$changed" | grep -qE '^(backend/|hosting\.cjs$|package(-lock)?\.json$)' && echo 1 || true)
+            if [ -n "$web" ] && [ -n "$api" ]; then echo "value=all" >> "$GITHUB_OUTPUT"
+            elif [ -n "$web" ]; then echo "value=website" >> "$GITHUB_OUTPUT"
+            elif [ -n "$api" ]; then echo "value=backend" >> "$GITHUB_OUTPUT"
+            else echo "value=none" >> "$GITHUB_OUTPUT"; fi
           fi
 
       - name: Deploy
-        if: steps.token.outputs.ok == 'true'
+        if: steps.token.outputs.ok == 'true' && steps.target.outputs.value != 'none'
         env:
           HOSTINGER_API_TOKEN: ${{ secrets.HOSTINGER_API_TOKEN }}
         run: bash deploy/hostinger-deploy.sh "${{ steps.target.outputs.value }}"

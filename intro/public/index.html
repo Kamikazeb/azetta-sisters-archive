@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarakna Sisters · Tapis berbères tissés à la main au Maroc</title>
+<meta name="description" content="Tarakna Sisters, maison de tapis berbères en laine tissés à la main au Maroc. Handwoven Berber wool rugs from Morocco.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#fbf8f2">
+<style>
+  :root {
+    --paper: #fbf8f2; --sand: #e9dfcf; --ink: #2a1f19; --ink-soft: #5b4b40;
+    --terracotta: #a5482a; --terracotta-deep: #83361e;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font: 17px/1.65 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  }
+  a { color: var(--terracotta-deep); }
+  .wrap { width: min(100% - 2.5rem, 62rem); margin-inline: auto; }
+  header { display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 0; }
+  .lang { display: flex; gap: .25rem; }
+  .lang button {
+    font: 600 .8rem/1 system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase;
+    background: none; border: 1px solid transparent; color: var(--ink-soft); padding: .5rem .7rem; cursor: pointer; border-radius: 99px;
+  }
+  .lang button[aria-pressed="true"] { border-color: var(--ink); color: var(--ink); }
+  .hero { text-align: center; padding: clamp(2rem, 7vw, 5rem) 0 clamp(3rem, 8vw, 6rem); }
+  .hero img { width: min(78%, 30rem); height: auto; }
+  .eyebrow {
+    font: 600 .78rem/1.4 system-ui, sans-serif; letter-spacing: .18em; text-transform: uppercase; color: var(--terracotta);
+    margin: 2.5rem 0 1rem;
+  }
+  h1 { font-weight: 400; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.15; margin: 0 auto 1.25rem; max-width: 22ch; }
+  .lede { font-size: 1.15rem; color: var(--ink-soft); max-width: 38rem; margin: 0 auto 2.25rem; }
+  .btn {
+    display: inline-block; font: 600 .85rem/1 system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase;
+    background: var(--ink); color: var(--paper); text-decoration: none; padding: 1.05rem 1.8rem; border-radius: 99px;
+  }
+  .btn:hover { background: var(--terracotta-deep); }
+  section.band { background: var(--sand); padding: clamp(3rem, 7vw, 5rem) 0; }
+  .cols { display: grid; gap: clamp(2rem, 5vw, 4rem); grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+  h2 { font-weight: 400; font-size: 1.6rem; margin: 0 0 .75rem; }
+  .cols p { margin: 0 0 1rem; color: var(--ink-soft); }
+  .contact { padding: clamp(3rem, 7vw, 5rem) 0; text-align: center; }
+  .contact p { margin: .35rem 0; font-size: 1.1rem; }
+  footer { border-top: 1px solid var(--sand); padding: 1.5rem 0 2.5rem; color: var(--ink-soft); font: .85rem/1.5 system-ui, sans-serif; text-align: center; }
+  [hidden] { display: none !important; }
+  :focus-visible { outline: 2px solid var(--terracotta); outline-offset: 3px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <img src="/favicon.svg" alt="" width="40" height="40">
+      <div class="lang" role="group" aria-label="Langue / Language">
+        <button type="button" data-lang="fr" aria-pressed="true">FR</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </header>
+  </div>
+
+  <main>
+    <!-- Français -->
+    <div data-content="fr">
+      <section class="wrap hero">
+        <img src="/tarakna-sisters-logo.svg" alt="Tarakna Sisters" width="480" height="229">
+        <p class="eyebrow">Tissés à la main au Maroc</p>
+        <h1>Tapis berbères en laine, pièces uniques et sur mesure</h1>
+        <p class="lede">Tarakna Sisters est une maison de tapis berbères fondée par Ouafaa Sehbani. Nos tapis sont tissés à la main au Maroc, en laine, selon un savoir-faire transmis de génération en génération.</p>
+        <a class="btn" href="https://taraknasisters.com">Découvrir la boutique</a>
+      </section>
+      <section class="band">
+        <div class="wrap cols">
+          <div>
+            <h2>Des pièces uniques</h2>
+            <p>Chaque tapis est tissé à la main. Ses motifs, ses couleurs et les petites irrégularités du travail artisanal en font un objet qui ne ressemble à aucun autre.</p>
+          </div>
+          <div>
+            <h2>Sur mesure</h2>
+            <p>Une taille précise, vos couleurs, un motif particulier : décrivez-nous votre projet, nous vous envoyons une proposition avec le prix et le délai, puis le tapis est tissé pour vous.</p>
+          </div>
+          <div>
+            <h2>Partout en Europe</h2>
+            <p>Nous livrons en France et en Europe. Les frais et le délai de livraison sont indiqués avant toute commande.</p>
+          </div>
+        </div>
+      </section>
+      <section class="wrap contact">
+        <h2>Nous contacter</h2>
+        <p><a href="mailto:info@taraknasisters.com">info@taraknasisters.com</a></p>
+        <p><a href="tel:+33659161729">+33 6 59 16 17 29</a></p>
+      </section>
+    </div>
+
+    <!-- English -->
+    <div data-content="en" lang="en" hidden>
+      <section class="wrap hero">
+        <img src="/tarakna-sisters-logo.svg" alt="Tarakna Sisters" width="480" height="229">
+        <p class="eyebrow">Handwoven in Morocco</p>
+        <h1>Berber wool rugs, one of a kind and made to measure</h1>
+        <p class="lede">Tarakna Sisters is a Berber rug house founded by Ouafaa Sehbani. Our rugs are handwoven in Morocco, in wool, with skills passed down from generation to generation.</p>
+        <a class="btn" href="https://taraknasisters.com/en">Visit the shop</a>
+      </section>
+      <section class="band">
+        <div class="wrap cols">
+          <div>
+            <h2>One-of-a-kind pieces</h2>
+            <p>Every rug is woven by hand. Its patterns, its colours and the small irregularities of handwork make it like no other.</p>
+          </div>
+          <div>
+            <h2>Made to measure</h2>
+            <p>An exact size, your colours, a particular pattern: tell us about your project, we send you a proposal with the price and the making time, then your rug is woven for you.</p>
+          </div>
+          <div>
+            <h2>Across Europe</h2>
+            <p>We deliver to France and across Europe. Shipping costs and delivery times are shown before you order.</p>
+          </div>
+        </div>
+      </section>
+      <section class="wrap contact">
+        <h2>Contact us</h2>
+        <p><a href="mailto:info@taraknasisters.com">info@taraknasisters.com</a></p>
+        <p><a href="tel:+33659161729">+33 6 59 16 17 29</a></p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">© Tarakna Sisters · <a href="https://taraknasisters.com">taraknasisters.com</a></div>
+  </footer>
+
+<script>
+  (function () {
+    var buttons = document.querySelectorAll("[data-lang]");
+    function show(lang) {
+      document.documentElement.lang = lang;
+      document.querySelectorAll("[data-content]").forEach(function (el) { el.hidden = el.getAttribute("data-content") !== lang; });
+      buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang)); });
+      document.title = lang === "fr" ? "Tarakna Sisters · Tapis berbères tissés à la main au Maroc" : "Tarakna Sisters · Berber rugs handwoven in Morocco";
+    }
+    buttons.forEach(function (b) { b.addEventListener("click", function () { show(b.getAttribute("data-lang")); }); });
+    if (!/^fr\b/i.test(navigator.language || "fr")) show("en");
+  })();
+</script>
+</body>
+</html>

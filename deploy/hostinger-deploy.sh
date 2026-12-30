@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
-# Deploy this repository to the two Hostinger Node.js sites through the Hostinger API:
-# upload a zip of the current commit to each site, then start its build.
+# Deploy to the two Hostinger Node.js sites through the Hostinger API: upload a zip of the
+# current commit to each site, then start its build.
+#   website  taraknasisters.org, the introduction page (the intro/ folder)
+#   backend  api.taraknasisters.org, the shop backend and admin (the whole repository)
 #
 #   HOSTINGER_API_TOKEN=... deploy/hostinger-deploy.sh            # both sites
 #   HOSTINGER_API_TOKEN=... deploy/hostinger-deploy.sh website    # one of: website, backend
@@ -18,15 +20,15 @@ AUTH=()
 
 COMMIT="$(git rev-parse --short HEAD)"
 MESSAGE="$(git log -1 --pretty=%s | tr -d '"\\' | cut -c1-72)"
-ZIP="$(mktemp -d)/site.zip"
-git archive --format=zip -o "$ZIP" HEAD
-SIZE=$(stat -c%s "$ZIP")
-echo "Archive of $COMMIT: $SIZE bytes"
+TMP="$(mktemp -d)"
+git archive --format=zip -o "$TMP/backend.zip" HEAD
+git archive --format=zip -o "$TMP/intro.zip" HEAD:intro
 
 json() { python3 -c "import json,sys; print(json.load(sys.stdin)$1)"; }
 
-upload() { # domain
-  local creds url key rest off next chunk
+upload() { # domain zip
+  local creds url key rest off next chunk ZIP="$2" SIZE
+  SIZE=$(stat -c%s "$ZIP")
   creds=$(curl -fsS "${AUTH[@]}" -H "Content-Type: application/json" -X POST \
     -d "{\"username\":\"$ACCOUNT\",\"domain\":\"$1\"}" "$API/files/upload-urls")
   url=$(echo "$creds" | json "['url'].rstrip('/')")
@@ -72,16 +74,16 @@ build() { # domain, settings json
 }
 
 source_options="\"source_type\":\"archive\",\"source_options\":{\"archive_path\":\"site.zip\",\"message\":\"$COMMIT $MESSAGE\"}"
-WEBSITE="{\"node_version\":20,\"app_type\":\"next\",\"root_directory\":\".\",\"output_directory\":\".next\",\"build_script\":\"build\",\"package_manager\":\"npm\",$source_options}"
+WEBSITE="{\"node_version\":20,\"app_type\":\"express\",\"root_directory\":\".\",\"output_directory\":\"\",\"build_script\":\"build\",\"entry_file\":\"server.js\",\"package_manager\":\"npm\",$source_options}"
 BACKEND="{\"node_version\":22,\"app_type\":\"express\",\"root_directory\":\".\",\"output_directory\":\"\",\"build_script\":\"build\",\"entry_file\":\"hosting.cjs\",\"package_manager\":\"npm\",$source_options}"
 
 TARGET="${1:-all}"
 pids=()
 if [ "$TARGET" = all ] || [ "$TARGET" = website ]; then
-  (upload "$WEBSITE_DOMAIN" && build "$WEBSITE_DOMAIN" "$WEBSITE") & pids+=($!)
+  (upload "$WEBSITE_DOMAIN" "$TMP/intro.zip" && build "$WEBSITE_DOMAIN" "$WEBSITE") & pids+=($!)
 fi
 if [ "$TARGET" = all ] || [ "$TARGET" = backend ]; then
-  (upload "$BACKEND_DOMAIN" && build "$BACKEND_DOMAIN" "$BACKEND") & pids+=($!)
+  (upload "$BACKEND_DOMAIN" "$TMP/backend.zip" && build "$BACKEND_DOMAIN" "$BACKEND") & pids+=($!)
 fi
 status=0
 for p in "${pids[@]}"; do wait "$p" || status=1; done
