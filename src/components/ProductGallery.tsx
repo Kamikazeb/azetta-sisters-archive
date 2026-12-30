@@ -69,7 +69,7 @@ export default function ProductGallery({ images, lang, title }: { images: Galler
   if (!n) return <div className="media" style={{ aspectRatio: "4/5" }} aria-label={title} />;
 
   return (
-    <div className="gallery" aria-roledescription="carousel" aria-label={title}>
+    <div className={n > 1 ? "gallery" : "gallery gallery--single"} aria-roledescription="carousel" aria-label={title}>
       {n > 1 && (
         <ul className="gallery-thumbs">
           {images.map((im, i) => (

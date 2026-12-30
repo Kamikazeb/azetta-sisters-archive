@@ -1104,6 +1104,9 @@ h3 {
   grid-template-columns: 84px minmax(0, 1fr);
   gap: 1rem;
 }
+.gallery--single {
+  grid-template-columns: minmax(0, 1fr);
+}
 .gallery-thumbs {
   display: grid;
   gap: 0.6rem;
