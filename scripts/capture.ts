@@ -1,3 +1,5 @@
+// Needs cheerio, which is no longer a project dependency (its parsers had known
+// vulnerabilities): run `npm install --no-save cheerio` before using this script.
 /**
  * Capture step: produce (or unpack) an offline archive of the source store.
  *

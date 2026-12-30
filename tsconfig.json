@@ -17,5 +17,5 @@
     "paths": { "@/*": ["./src/*"] }
   },
   "include": ["next-env.d.ts", "src/**/*.ts", "src/**/*.tsx", "scripts/**/*.ts", ".next/types/**/*.ts"],
-  "exclude": ["node_modules", "archive"]
+  "exclude": ["node_modules", "archive", "scripts/capture.ts", "scripts/import.ts"]
 }
